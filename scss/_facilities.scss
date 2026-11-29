@@ -86,7 +86,7 @@ left: 30%;
 
 .content {
         display:grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 2fr 1fr 4fr;
         grid-template-rows: repeat(3, 1fr);
         gap:1rem;
             position:relative;
@@ -120,5 +120,16 @@ grid-column: 3
 .midpagewave {
 
     position: absolute; top: 2rem;
+}
+
+.righthanddiv h2{
+color:$light;
+
+}
+
+.hands{
+aspect-ratio: 2/1;
+object-fit: cover;
+
 }
 
