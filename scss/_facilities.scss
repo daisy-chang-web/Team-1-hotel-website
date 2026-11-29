@@ -4,105 +4,156 @@
 @use 'header' as *;
 
 
-.hero{
+.hero {
 
-        position:relative;
-        display:grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(3, 1fr);
-        gap:1rem;
+    position: relative;
+    display:block;
 }
+
 .hero h1 {
-font-size: $fs-3xl;
-font-family: $heading;
+    font-size: $fs-3xl;
+    font-family: $heading;
     font-weight: normal;
     color: $secondary;
+
+
+}
+
+@media (min-width: $tablet) {
+
+.hero {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+}
+.hero h1 {
     grid-column: span 3;
 
 
 }
+}
 
-.hero h1::before{
+.hero h1::before {
     content: "";
-z-index: -1; 
+    z-index: -1;
     background-image: url("../images/golden-spiral.svg");
-      filter: brightness(0) saturate(0%) invert(73%) sepia(63%) saturate(540%)
-    hue-rotate(358deg);
-    position:absolute;
+    filter: brightness(0) saturate(0%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
+    position: absolute;
     inset: 0;
-    background-repeat: no-repeat; 
-    background-size:auto 100%;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
     background-position: center;
     opacity: 10%;
 
 }
 
 .topleft {
-font-size: $fs-xl;
-font-family: $heading;
-color: $light;
-  grid-column: span 2;
+    font-size: $fs-xl;
+    font-family: $heading;
+    color: $light;
 }
 
-.topright{
-font-size: $fs-sm;
-font-family: $body-font;
-color: $fadedlight;
-margin-right:5rem;
-position:relative;
+.topright {
+    font-size: $fs-sm;
+    font-family: $body-font;
+    color: $fadedlight;
+    position: relative;
+
+}
+
+
+@media (min-width: $tablet) {
+.topleft {
+    grid-column: span 2;
+}
+
+.topright {
+    margin-right: 5rem;
+    position: relative;
 
 }
 
 .row3image {
-  grid-column: span 2;
+    grid-column: span 2;
 
 }
 
-.circlediv{
-width:150px;
-font-size: $fs-sm;
-font-family: $body-font;
-fill: $fadedlight;
-position: absolute;
-left: -6rem;
-top: -6rem;
-text-transform: uppercase;
+}
+
+.circlediv {
+    width: 150px;
+    font-size: $fs-sm;
+    font-family: $body-font;
+    fill: $fadedlight;
+    position: absolute;
+    left: -6rem;
+    top: -6rem;
+    text-transform: uppercase;
 
 }
 
-.circlediv svg{
-transform: rotate(-50deg)
-
+.circlediv svg {
+    transform: rotate(-50deg)
 }
+
+
 
 .circlediv img {
-filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
-width: 30%;
-position: absolute;
-top:30%;
-left: 30%;
+    filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
+    width: 30%;
+    position: absolute;
+    top: 30%;
+    left: 30%;
+
+}
+
+@media (min-width: $tablet) {
+.circlediv {
+    left: 6rem;
+    top: 6rem;
+
+}
+
+.circlediv svg {
+    transform: rotate(50deg)
+}
 
 }
 
 .content {
-        display:grid;
-        grid-template-columns: 2fr 1fr 4fr;
-        grid-template-rows: repeat(3, 1fr);
-        gap:1rem;
-            position:relative;
+    display: block;
 
 }
+@media (min-width: $tablet) {
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 4fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+
+
+}
+
 .secondaryimage {
-aspect-ratio: 1/1;
-object-fit: cover;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    
+}
+.hands {display:block;}
+.mobilehands{display:none;}
+}
+
+.secondaryimage, .hands, .midpagewave{
+display:none;
 
 
 }
-
-.content h2{
-text-transform: uppercase;
-font-weight: normal;
-color: $secondary;
+.content h2 {
+    text-transform: uppercase;
+    font-weight: normal;
+    color: $secondary;
 
 }
 
@@ -111,25 +162,25 @@ color: $secondary;
     color: $fadedlight;
 
 }
-
+@media (min-width: $tablet) {
 .righthanddiv {
-grid-column: 3
-
+    grid-column: 3
+}
 }
 
 .midpagewave {
 
-    position: absolute; top: 2rem;
+    position: absolute;
+    top: 2rem;
 }
 
-.righthanddiv h2{
-color:$light;
-
-}
-
-.hands{
-aspect-ratio: 2/1;
-object-fit: cover;
+.righthanddiv h2 {
+    color: $light;
 
 }
 
+.hands {
+    aspect-ratio: 2/1;
+    object-fit: cover;
+
+}
