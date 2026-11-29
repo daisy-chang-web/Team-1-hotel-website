@@ -61,11 +61,13 @@
   border-bottom: 0;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  color: $secondary;
 
   &:hover,
   &:focus-visible,
   &:active {
     border-bottom: 0;
+    color: $light;
   }
 }
 
@@ -79,6 +81,7 @@
   line-height: 1.45;
   text-align: left;
   text-transform: uppercase;
+  color: $secondary;
 }
 
 .contact-banner-title {
