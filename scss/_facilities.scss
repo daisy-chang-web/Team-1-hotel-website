@@ -1,225 +1,209 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'placeholders' as *;
-@use 'header' as *;
 
+// Facilities page (Dev 5) ------------------------------------------
 
+// shared side margins for this page's text only
+.hero,
+.content {
 
-p,
-h1,
-h2 {
-
+  p,
+  h1,
+  h2,
+  .hands,
+  .chairdo {
     margin-left: 1rem;
     margin-right: 1rem;
+  }
+
+  img {
+
+    max-width: 100%;
+    height: auto;
+  }
 }
 
+// hero ---------------------------------------------------------------
 .hero {
+  position: relative;
+  display: block;
 
-    position: relative;
-    display: block;
-}
+  @include mq-tab {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 1%;
+    row-gap: 5rem;
+  }
 
-.hero h1 {
+  h1 {
     font-size: $fs-3xl;
     font-family: $heading;
     font-weight: normal;
     color: $secondary;
 
-
-}
-
-@media (min-width: $tablet) {
-
-    .hero {
-
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-rows: repeat(3, 1fr);
-        gap: 1rem;
+    @include mq-tab {
+      grid-column: span 3;
     }
 
-    .hero h1 {
-        grid-column: span 3;
+    // golden spiral behind the heading
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: url("../images/golden-spiral.svg");
+      background-repeat: no-repeat;
+      background-size: 150% auto;
+      background-position: top right;
+      filter: brightness(0) saturate(0%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
+      opacity: 25%;
+      transform: scaleX(-1);
+
+      @include mq-tab {
+        opacity: 10%;
+        background-size: 100% auto;
 
 
+      }
     }
-}
-
-.hero h1::before {
-    content: "";
-    z-index: -1;
-    background-image: url("../images/golden-spiral.svg");
-    filter: brightness(0) saturate(0%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
-    position: absolute;
-    inset: 0;
-    background-repeat: no-repeat;
-    background-size: auto 100%;
-    background-position: center;
-    opacity: 10%;
-
+  }
 }
 
 .topleft {
-    font-size: $fs-xl;
-    font-family: $heading;
-    color: $light;
+  font-size: $fs-xl;
+  font-family: $heading;
+  color: $light;
+  margin-bottom: 15rem;
+
+  @include mq-tab {
+    grid-column: span 2;
+    margin-bottom: 0;
+  }
 }
 
 .topright {
-    font-size: $fs-sm;
-    font-family: $body-font;
-    color: $fadedlight;
-    position: relative;
+  position: relative;
+  font-size: $fs-sm;
+  font-family: $body-font;
+  color: $fadedlight;
 
+  @include mq-tab {
+    margin-right: 5rem;
+  }
 }
 
-
-@media (min-width: $tablet) {
-    .topleft {
-        grid-column: span 2;
-    }
-
-    .topright {
-        margin-right: 5rem;
-        position: relative;
-
-    }
-
-    .row3image {
-        grid-column: span 2;
-        display: block;
-
-    }
-
+.row3image {
+  @include mq-tab {
+    grid-column: span 2;
+  }
 }
 
+// circle text badge ----------------------------------------------------
 .circlediv {
   @include Circletext;
-  right: 0%;
+  right: 5%;
   bottom: 90%;
-}
 
-.circlediv svg {
-    transform: rotate(10deg)
-}
+  svg {
+    transform: rotate(10deg);
+  }
 
-@media (min-width: $tablet) {
-    .circlediv {
-     width: 40%;
-    font-size: $fs-sm;
-    font-family: $circletext;
-    fill: $fadedlight;
-    position: absolute;
+  @include mq-tab {
+    width: 40%;
     left: -20%;
     bottom: 95%;
-    text-transform: uppercase;
-    letter-spacing:.25rem;
 
+    svg {
+      transform: rotate(-50deg);
     }
-
-    .circlediv svg {
-        transform: rotate(-50deg)
-    }
-
+  }
 }
 
+// content ----------------------------------------------------------------
 .content {
-    display: block;
-    position:relative; 
-    text-transform: uppercase;
+  position: relative;
+  display: block;
 
-}
-
-.secondaryimage,
-.hands,
-.midpagewave {
-    display: none;
-
-
-}
-
-@media (min-width: $tablet) {
-    .content {
-        display: grid;
-        grid-template-columns: 2fr 1fr 4fr;
-        grid-template-rows: repeat(3, 1fr);
-        gap: 1rem;
-
-
-    }
-
-    .secondaryimage {
-        aspect-ratio: 1/1;
-        object-fit: cover;
-        display: block;
-    }
-
-    .midpagewave {
-@include wavyline;
-top: 20%;
-
-    }
-    .hands {
+  @include mq-tab {
     display: grid;
-    }
+    grid-template-columns: 2fr 1fr 4fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+  }
 
-    .mobilehands {
-    display: none;
+  h2 {
+    font-weight: normal;
+    color: $secondary;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: $fadedlight;
+    text-transform: none;
+  }
+}
+
+.righthanddiv {
+  @include mq-tab {
+    grid-column: 3;
+  }
+
+  h2 {
+    color: $light;
+    text-transform: none;
+  }
+
+  &.quote {
+    margin-left: 2rem;
+
+    @include mq-tab {
+      margin-left: initial;
+      align-self: end;
+    }
+  }
+
+
+
+
 }
 
 
+// images (desktop-only versions are hidden on phones)
+.secondaryimage {
+  display: none;
 
+  @include mq-tab {
+    display: block;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+  }
+}
 
+.midpagewave {
+  display: none;
+
+  @include mq-tab {
+    @include wavyline;
+    top: 20%;
+  }
+}
+
+.hands {
+  display: none;
+  aspect-ratio: 2/1;
+  object-fit: cover;
+
+  @include mq-tab {
+    display: block;
+  }
 }
 
 .mobilehands {
+  width: 100%;
 
-    width:100%;
-}
-
-
-
-.righthanddiv.quote {
-text-transform: none;
-margin-left:2rem;
-}
-
-
-.content h2 {
-    font-weight: normal;
-    color: $secondary;
-
-}
-
-.content p {
-
-    color: $fadedlight;
-    text-transform: none;
-
-}
-
-@media (min-width: $tablet) {
-    .righthanddiv {
-        grid-column: 3
-    }
-    .righthanddiv.quote{
-text-transform: uppercase;
-margin-left:0; 
-}
-    
-}
-
-.righthanddiv h2 {
-    color: $light;
-   
-
-}
-
-
-
-
-.hands {
-    aspect-ratio: 2/1;
-    object-fit: cover;
-
+  @include mq-tab {
+    display: none;
+  }
 }
