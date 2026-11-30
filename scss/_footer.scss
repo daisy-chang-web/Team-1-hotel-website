@@ -152,6 +152,7 @@
 
 .find-room-heading {
   display: none;
+  font-family: $heading;
 }
 
 .room-search {
@@ -249,14 +250,10 @@
   }
 
   .contact-banner-line {
-    display: block;
-    position: absolute;
-    z-index: 1;
+    @include wavyline;
     top: 20%;
     left: 0%;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
+
   }
 
   .contact-banner-decoration {

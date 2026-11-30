@@ -33,3 +33,38 @@
     @content;
   }
 }
+
+@mixin Circletext ($size: 25%){
+  width: $size;
+    font-size: $fs-sm;
+    font-family: $circletext;
+    fill: $fadedlight;
+    position: absolute;
+    text-transform: uppercase;
+    letter-spacing:.25rem;
+
+
+
+& img {
+    filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
+    width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+}
+
+@mixin wavyline {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+
+
+
