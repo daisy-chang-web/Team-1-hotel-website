@@ -61,10 +61,139 @@
 
     <main>
       <!-- Dev 2 : top of home page  ------------------------------->
-      <section class="hero">
-        <h1>BankHotel</h1>
-        <p>I have landed!</p>
-      </section>
+ <!-- Home SECTION -->
+    <section class="home">
+      <div class="container">
+        <div class="home-top">
+          <div>
+            <h1 class="brand-title">Bank<span>Hotel</span></h1>
+            <p class="home-subtitle">Rooms // Restaurant // Congress Hall // Wine Bar</p>
+          </div>
+          <div class="home-meta-desktop">
+            <div class="since-badge">Since 1973</div>
+            <p class="home-desc">
+              The five-star hotel in a beautiful European city with a modern restaurant, conference hall, and art-bar.
+            </p>
+          </div>
+        </div>
+
+        <div class="home-media-wrapper">
+          <img
+            class="home-image"
+            src=""
+            alt="BankHotel luxury bedroom suite"
+          />
+          <a href="#rooms" class="gold-circle-btn">Book Room</a>
+
+          <form class="booking-bar" action="#rooms">
+            <label class="booking-field">
+              <span>Check in</span>
+              <input type="date" name="checkin" aria-label="Check in date" />
+            </label>
+            <label class="booking-field">
+              <span>Check out</span>
+              <input type="date" name="checkout" aria-label="Check out date" />
+            </label>
+            <button class="booking-submit" type="submit">Book Room</button>
+          </form>
+        </div>
+
+        <div class="home-footer">
+          <div>
+            <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a><br />
+            <span class="home-address">1 Some Street, Vancouver, Canada</span>
+          </div>
+          <div>Art &amp; Congress Hall</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <img
+            class="about-img-main"
+            src="images/about-lounge.jpg"
+            alt="BankHotel lounge seating"
+          />
+
+          <div class="about-center-col">
+            <h2 class="about-heading">
+              <span class="line-1">About</span>
+              <span class="line-2">Us</span>
+            </h2>
+
+            <div class="about-copy-block">
+              <span class="about-starburst" aria-hidden="true">✦</span>
+              <h3 class="about-subhead">High Quality</h3>
+              <p class="about-text">
+                The five-star Bank Hotel was reopened to visitors in 2016. The building was renovated and modernized to meet the expectations of the most demanding guests. We offer luxurious rooms, numerous facilities, and exceptional service.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-side-desktop">
+            <img
+              class="about-img-small"
+              src="images/about-detail.jpg"
+              alt="Interior table detail"
+            />
+            <a href="#rooms" class="circle-cta-outline">
+              Rooms<br />&amp;<br />Apartments
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS SECTION -->
+    <section id="rooms" class="rooms">
+      <div class="container">
+        <div class="rooms-top-row">
+          <span class="rooms-count">70<br />Rooms</span>
+        </div>
+
+        <div class="rooms-header">
+          <h2 class="rooms-title">Rooms &amp;<br />Apartments</h2>
+          <p class="rooms-note">
+            All room decoration was made with ecological certified and safe materials.
+          </p>
+        </div>
+
+        <div class="room-showcase">
+          <div class="room-thumb-desktop">
+            <img
+              src="images/room-preview-thumb.jpg"
+              alt="Room floral and seating preview"
+            />
+            <button class="room-next-btn" type="button" aria-label="Next room">→</button>
+          </div>
+
+          <div class="room-main-col">
+            <img
+              class="room-main-img"
+              src="images/superior-twin-main.jpg"
+              alt="Superior Twin bedroom"
+            />
+            <a href="#book" class="gold-circle-btn">Book Room</a>
+            <div class="room-pagination"><strong>01</strong> &nbsp;/&nbsp; 04</div>
+          </div>
+
+          <div class="room-details-mobile">
+            <div class="since-badge-desktop">Since 1973</div>
+            <h3 class="room-name">Superior Twin</h3>
+            <div class="room-bottom-split">
+              <button class="room-next-btn" type="button" aria-label="Next room">→</button>
+              <p class="room-desc">
+                The Superior Twin is a cozy room where you will feel at home. The spacious and airy room is equipped with all modern amenities and has a beautiful view from the terrace and balcony.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <!-- Dev 2 : end of home page  ------------------------------->
 
       <!-- Dev 3 : bottom of home page ------------------------------------>
 
