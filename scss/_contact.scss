@@ -97,9 +97,9 @@
     border: 0;
     border-radius: 0.4rem;
     background-color: $secondary;
-    color: $text;
+    color: black;
     font: inherit;
-    font-size: $fs-base;
+    font-size: $fs-md;
     text-transform: uppercase;
     cursor: pointer;
 
@@ -111,7 +111,7 @@
 }
 
 
-@include mq-laptop {
+@include mq-tab {
   .contact-message {
     padding: $padding-wide;
   }
@@ -122,8 +122,8 @@
     gap: clamp(3rem, 8vw, 7.5rem);
   }
   .contact-message-title{
-    font-size: 6rem;
     text-align: center;
+    font-size: 6rem;
   }
 }
 
