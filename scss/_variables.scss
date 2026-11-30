@@ -9,11 +9,13 @@ $text: #1B3B36;
 $error: #B03E3E;
 $success: #2A5B46;
 $attention: #DC9B39;
+$fadedlight: #bfd4cb;
 
 // Fonts
-@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&family=Roboto:wght@400;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap');
 $body-font: "Roboto Condensed", sans-serif;
 $heading: "MuseoModerno", sans-serif;
+$circletext: "Roboto", sans-serif;
 
 // Fonts size
 $fs-base: 1rem;                               //16px (Body)
