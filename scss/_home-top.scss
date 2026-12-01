@@ -1,3 +1,205 @@
 @use 'variables' as *;
 @use 'mixins' as *;
 @use 'placeholders' as *;
+
+/* ================= home SECTION ================= */
+
+.home {
+  width: 100%;
+  padding: 2rem 0 3.5rem;
+  background-color: $primary;
+  color: $light;
+  font-family: $body-font;
+
+  .container {
+    @extend %container;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  &-top {
+    width: 100%;
+    @include flex(column, center, center, nowrap, 0);
+    text-align: center;
+    margin-bottom: 2rem;
+
+    @include mq-tab {
+      @include flex(row, space-between, flex-start, nowrap, 2rem);
+      text-align: left;
+    }
+  }
+
+  .brand-title {
+    font-family: $heading;
+    font-size: $fs-3xl;
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: $light;
+
+    span {
+      color: $secondary;
+    }
+  }
+
+  &-subtitle {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $secondary;
+    margin-top: 0.85rem;
+    max-width: 240px;
+    line-height: 1.6;
+
+    @include mq-tab {
+      max-width: none;
+      font-size: $fs-sm;
+    }
+  }
+
+  &-meta-desktop {
+    display: none;
+
+    @include mq-tab {
+      @include flex(column, flex-start, flex-start, nowrap, 1rem);
+      flex: 0 0 280px;
+      max-width: 280px;
+    }
+
+    .since-badge {
+      @include flex(row, center, center, nowrap, 0.5rem);
+      white-space: nowrap;
+      border: 1px solid rgba($light, 0.25);
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: $fs-sm;
+      width: fit-content;
+
+      &::before {
+        content: "✦";
+        color: $secondary;
+      }
+    }
+
+    .home-desc {
+      font-size: $fs-sm;
+      color: $fadedlight;
+      line-height: 1.5;
+    }
+  }
+
+  &-media-wrapper {
+    width: 100%;
+    position: relative;
+    margin-bottom: 1.5rem;
+
+    .home-image {
+      height: 410px;
+      width: 100%;
+      object-fit: cover;
+
+      @include mq-tab {
+        height: 520px;
+      }
+    }
+
+    .gold-circle-btn {
+      @include mq-tab {
+        display: none;
+      }
+    }
+  }
+
+  .booking-bar {
+    display: none;
+
+    @include mq-tab {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(620px, 75%);
+      background-color: rgba($secondary, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba($light, 0.15);
+    }
+
+    .booking-field {
+      @include flex(row, space-between, center, nowrap, 0.75rem);
+      padding: 1.15rem 1.25rem;
+      border-right: 1px solid rgba($light, 0.15);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      input {
+        background: transparent;
+        border: none;
+        color: $light;
+        font-family: $body-font;
+        font-size: 0.8rem;
+      }
+    }
+
+    .booking-submit {
+      background-color: $secondary;
+      color: $text;
+      border: none;
+      padding: 1.15rem 1.75rem;
+      font-family: $body-font;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  }
+
+  &-footer {
+    display: none;
+
+    @include mq-tab {
+      @include flex(row, space-between, center, nowrap, 1rem);
+      width: 100%;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .home-phone {
+      color: $secondary;
+    }
+
+    .home-address {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+/* Circular Gold CTA (Mobile home & Rooms) */
+.gold-circle-btn {
+  @include flex(row, center, center, nowrap, 0);
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background-color: $secondary;
+  color: $text;
+  font-family: $circletext;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease;
+
+  #{$link-hover-selector} {
+    transform: scale(1.05);
+    //global partial css a:hover made it orignally disappear
+    color: $text;
+  }
+}
