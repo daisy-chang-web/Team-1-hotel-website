@@ -107,3 +107,30 @@
 nav {
   background: $primary;
 }
+
+.rooms-page #header span.top-line-room,
+.rooms-page #header span.bottom-line-room {
+   background-color: $primary;
+
+    @include mq-tab {
+    background-color: $light;
+  }
+}
+
+.rooms-page.show #header span.bottom-line-room, 
+.rooms-page.show #header span.top-line-room {
+  background-color: $light;
+}
+
+.rooms-page.show #header p.room-logo a{
+  color: $light;
+}
+
+.rooms-page #header p.room-logo a {
+   color: $primary;
+   
+    @include mq-tab {
+    color: $light;
+  }
+}
+
