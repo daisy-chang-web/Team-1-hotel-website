@@ -44,9 +44,11 @@
   color: $light;
   box-sizing: border-box;
 
+  
   @include mq-tab {
     background: $primary;
   }
+
 }
 
 .rooms-page #header nav {
