@@ -1,7 +1,8 @@
 @use "variables" as *;
 @use "mixins" as *;
 @use "placeholders" as *;
-
+ 
+// Banner Section 
 .room-banner {
   position: relative;
   min-height: clamp(30rem, 70vh, 50rem);
@@ -84,6 +85,8 @@
   }
 }
 
+// Banner Section Navbar
+
 .rooms-page #header {
   position: absolute;
   top: 0;
@@ -131,6 +134,27 @@ nav {
    
     @include mq-tab {
     color: $light;
+  }
+}
+
+// Room About Section 
+
+section.room-about {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @include mq-tab {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 8.25rem 7.75rem 0 7.75rem;
+  }
+}
+
+section.room-about img{
+    
+    @include mq-tab {
+    grid-column: 1/-1
   }
 }
 
