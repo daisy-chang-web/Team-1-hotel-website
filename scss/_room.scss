@@ -143,6 +143,7 @@ section.room-about {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
+    padding: 8.25rem 0 0 0;
 
     @include mq-tab {
     grid-template-columns: 1fr 1fr;
@@ -156,5 +157,17 @@ section.room-about img{
     @include mq-tab {
     grid-column: 1/-1
   }
+}
+
+.room-about-start-year{
+    display: flex;
+    justify-content: center;
+    width: 60%;
+    border: 1px solid #fffcf654;
+    gap: 0.95rem;
+    border-radius: 6.125rem;
+    padding: 0.15rem 0.5rem;
+    margin-left: 0.85rem;
+    font-family: "MuseoModerno", sans-serif;
 }
 
