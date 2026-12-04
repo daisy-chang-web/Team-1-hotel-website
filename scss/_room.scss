@@ -159,15 +159,28 @@ section.room-about img{
   }
 }
 
+.room-about-first-text {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0.85rem;
+
+}
+
 .room-about-start-year{
     display: flex;
     justify-content: center;
-    width: 60%;
+    width: 13.95rem;
     border: 1px solid #fffcf654;
     gap: 0.95rem;
     border-radius: 6.125rem;
     padding: 0.15rem 0.5rem;
-    margin-left: 0.85rem;
     font-family: "MuseoModerno", sans-serif;
+
+    @include mq-tab {
+     align-self: flex-start;
+     order: -1;
+  }
 }
+
+
 
