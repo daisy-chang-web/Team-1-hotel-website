@@ -1,8 +1,8 @@
 @use "variables" as *;
 @use "mixins" as *;
 @use "placeholders" as *;
- 
-// Banner Section 
+
+// Banner Section
 .room-banner {
   position: relative;
   min-height: clamp(30rem, 70vh, 50rem);
@@ -40,22 +40,27 @@
     }
   }
 
-  h1 {
+  h1.room-banner-title {
     margin: 0;
     color: $secondary;
     font-family: $heading;
     font-size: $fs-3xl;
     font-weight: normal;
     width: 70%;
+    line-height: 0.85;
     text-transform: uppercase;
     position: relative;
     z-index: 1;
+
+    @include mq-tab {
+      font-size: clamp(2.5rem, 8.3vw, 5.75rem);
+      width: 50%;
+    }
   }
 
   .book-room {
     position: relative;
     z-index: 1;
-    margin-top: 2rem;
     max-width: 10rem;
     height: clamp(6rem, 12vw, 9rem);
     text-wrap: nowrap;
@@ -82,6 +87,29 @@
         20% 10%
       );
     }
+  }
+}
+
+p.room-banner-description {
+  display: none;
+  color: $secondary;
+  font-family: $body-font;
+  font-size: clamp(1.14rem, 1.2vw, 1.25rem);
+  width: clamp(10rem, 40vh, 35rem);
+  height: auto;
+  line-height: 1.25;
+  position: absolute;
+  z-index: 1;
+  top: clamp(23rem, 45vh, 60rem);
+  left: clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+
+  @include mq-tab {
+    display: block;
+  }
+
+  @include mq-laptop {
+    top: clamp(23rem, 65vh, 60rem);
   }
 }
 
@@ -113,53 +141,53 @@ nav {
 
 .rooms-page #header span.top-line-room,
 .rooms-page #header span.bottom-line-room {
-   background-color: $primary;
+  background-color: $primary;
 
-    @include mq-tab {
+  @include mq-tab {
     background-color: $light;
   }
 }
 
-.rooms-page.show #header span.bottom-line-room, 
+.rooms-page.show #header span.bottom-line-room,
 .rooms-page.show #header span.top-line-room {
   background-color: $light;
 }
 
-.rooms-page.show #header p.room-logo a{
+.rooms-page.show #header p.room-logo a {
   color: $light;
 }
 
 .rooms-page #header p.room-logo a {
-   color: $primary;
-   
-    @include mq-tab {
+  color: $primary;
+
+  @include mq-tab {
     color: $light;
   }
 }
 
-// Room About Section 
+// Room About Section
 
 section.room-about {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 4rem;
-    padding: 5.25rem 0 0 0;
-    position: relative;
-    isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  padding: 5.25rem 0 0 0;
+  position: relative;
+  isolation: isolate;
 
- @include mq-tab {
+  @include mq-tab {
     grid-template-columns: 1.4fr 0.6fr;
     gap: 2rem;
     padding: 5.25rem 0.75rem 0 0.75rem;
   }
 
-   @include mq-laptop {
+  @include mq-laptop {
     grid-template-columns: 1.4fr 0.6fr;
     gap: 2rem;
     padding: 5.25rem 7.75rem 0 7.75rem;
   }
 
-    &::after {
+  &::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -169,106 +197,98 @@ section.room-about {
     height: 100%;
     left: 0;
     bottom: 38.5rem;
-    background: 
-    url("../images/simple-wave.svg") center bottom / 100% auto
+    background: url("../images/simple-wave.svg") center bottom / 100% auto
       no-repeat;
 
     @include mq-tab {
-  
-    bottom: 32.5rem;
-  }
+      bottom: 32.5rem;
+    }
 
-     @include mq-laptop {
-    bottom: 26.5rem;
+    @include mq-laptop {
+      bottom: 26.5rem;
+    }
   }
-  }
-
-   
 }
 
-section.room-about img{
-    @include mq-tab {
-    grid-column: 1/-1
+section.room-about img {
+  @include mq-tab {
+    grid-column: 1/-1;
   }
 }
 
 .room-about-first-text {
-    display: flex;
-    flex-direction: column;
-    padding: 0 0.85rem 0 0.85rem;
-    max-width: 40rem;
-    min-height: 10rem;
-    margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.85rem 0 0.85rem;
+  max-width: 40rem;
+  min-height: 10rem;
+  margin: 0 auto;
 
-    @include mq-tab {
-     margin: 0;
-     
-  }
-  
-}
-
-.room-about-start-year{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 4rem;
-    width: 11.95rem;
-    border: 1px solid #fffcf654;
-    gap: 0.95rem;
-    font-size: $fs-sm;
-    border-radius: 6.125rem;
-    padding: 0.15rem 0.5rem;
-    font-family: "MuseoModerno", sans-serif;
-
-    @include mq-tab {
-     align-self: flex-start;
-     order: -1;
+  @include mq-tab {
+    margin: 0;
   }
 }
 
-.room-about-first-text-p{
-   font-family: "MuseoModerno", sans-serif;
-   font-size: $fs-xl;
+.room-about-start-year {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 4rem;
+  width: 11.95rem;
+  border: 1px solid #fffcf654;
+  gap: 0.95rem;
+  font-size: $fs-sm;
+  border-radius: 6.125rem;
+  padding: 0.15rem 0.5rem;
+  font-family: "MuseoModerno", sans-serif;
 
-   @include mq-tab {
+  @include mq-tab {
+    align-self: flex-start;
+    order: -1;
+  }
+}
+
+.room-about-first-text-p {
+  font-family: "MuseoModerno", sans-serif;
+  font-size: $fs-xl;
+
+  @include mq-tab {
     font-family: "Roboto Condensed", sans-serif;
     font-size: $fs-md;
     width: 25rem;
   }
-
 }
 
 .room-about-second-text {
-    padding: 0 0.85rem 0 0.85rem;
-    max-width: 40rem;
-    min-height: 10rem;
-    margin: 0 auto;
-    font-size: $fs-sm;
+  padding: 0 0.85rem 0 0.85rem;
+  max-width: 40rem;
+  min-height: 10rem;
+  margin: 0 auto;
+  font-size: $fs-sm;
 
-    @include mq-tab {
+  @include mq-tab {
     width: 20rem;
     margin-top: 5.5rem;
   }
 }
 
 .room-about-heading {
-    font-weight: 400;
-    color: $attention;
-    margin:0 0 -0.95rem 0.85rem;
-    font-size: $fs-2xl;
+  font-weight: 400;
+  color: $attention;
+  margin: 0 0 -0.95rem 0.85rem;
+  font-size: $fs-2xl;
 
-    @include mq-tab {
-    margin:0 0 0.95rem 0;
+  @include mq-tab {
+    margin: 0 0 0.95rem 0;
     font-size: $fs-xl;
   }
 }
 
 .room-about-image {
-    width: 100%;
-    height: 100vh;
-    margin: 0;
-    padding: 0;
-    object-fit: cover;
-    object-position: center center;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center center;
 }
-
