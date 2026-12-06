@@ -321,6 +321,13 @@ section.room-about img {
 .room-design-bathImage-div {
   display: flex;
   flex-direction: column;
+  position: relative;
+  width: fit-content;
+  padding: 0 0.85rem;
+
+  @include mq-tab {
+    padding: 0;
+  }
 }
 
 
@@ -333,16 +340,6 @@ h2.room-design-h2 {
   @include mq-tab {
     padding: 0;
   }
-}
-
-.room-design-bathImage-div {
-  padding: 0 0.85rem;
-
-  @include mq-tab {
-    padding: 0;
-   // width: 18rem;
-  }
-  
 }
 
 .crop {
@@ -405,7 +402,7 @@ div.room-design-path {
 
   @include mq-tab {
      width: 11.95rem;
-     margin: 0.5rem  0 5rem 1.2rem;
+     margin: -10rem  0 0.5rem 1.2rem;
   }
 }
 
@@ -419,22 +416,33 @@ div.room-design-path span {
 
   @include mq-tab {
     padding: 0;
-    width: 18rem;
+    width:20rem;
   }
 }
 
-.logo-over-text {
-  margin-bottom: -50rem;
-  margin-right: 0.85rem;
+.circlediv.logo-over-text {
+  position: absolute;
+  bottom: -22%;
+  right: -1%;
+  width: clamp(90px, 28%, 150px);
+  height: 120px;
+  margin: 0;              
+  z-index: 1;
 
-   @include mq-tab {
-    margin-bottom: -58rem;
-  margin-left: 10.85rem;
-  background-color: aqua;
+  @include mq-tab {
+    transform: scaleX(-1); 
+    bottom: 0%;
+    height: 110px;
+    top: 2%;
+    left: 90%;
   }
   
 }
-
+.circlediv.logo-over-text svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 textPath.room-page-circleText-color{
     fill: $primary ;   
