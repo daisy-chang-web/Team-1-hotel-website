@@ -324,13 +324,16 @@ section.room-about img {
   flex-direction: column;
   position: relative;
   width: fit-content;
+  
+}
+
+.room-design-bathImage-div p{
   padding: 0 0.85rem;
 
   @include mq-tab {
     padding: 0;
   }
 }
-
 
 h2.room-design-h2 {
   font-size: 45px;
