@@ -205,6 +205,9 @@
 
 /* ================= ABOUT SECTION ================= */
 .about {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
   width: 100%;
   padding: 3.5rem 0 4.5rem;
   background-color: $primary;
@@ -213,7 +216,7 @@
 
   @include mq-tab {
     border-top: 1px solid rgba($light, 0.1);
-    padding: 5rem 0;
+    padding: 5.5rem 0;
   }
 
   .container {
@@ -228,9 +231,9 @@
 
     @include mq-tab {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 0.75fr;
-      gap: 3rem;
-      align-items: center;
+      grid-template-columns: 1.15fr 1fr 0.75fr;
+      gap: 3.5rem;
+      align-items: stretch;
     }
   }
 
@@ -241,6 +244,13 @@
     line-height: 0.96;
     text-transform: uppercase;
     color: $secondary;
+    order: 1;
+    width: fit-content;
+    margin: 0 auto;
+
+    @include mq-tab {
+      margin: 4.5rem auto 0;
+    }
 
     .line-1 {
       display: block;
@@ -250,128 +260,270 @@
     .line-2 {
       display: block;
       text-align: right;
-      padding-right: 0.5rem;
 
       @include mq-tab {
         color: $light;
-        text-align: center;
       }
     }
   }
 
-  &-img-main {
-    height: 360px;
+        &-img-main-wrap {
     width: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    order: 2;
 
     @include mq-tab {
+      aspect-ratio: unset;
+      height: 580px;
+      width: 100%;
+      max-width: 440px;
       order: 1;
-      height: 440px;
+    }
+
+    .about-img-main {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.65); 
+      transform-origin: 82% 76%;
+
+      @include mq-tab {
+        transform: scale(2); 
+        transform-origin: 0% 80%;
+      }
     }
   }
 
-  &-center-col {
+
+    &-center-col {
+    display: contents;
+
     @include mq-tab {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      align-items: center; // centers both the heading and copy block horizontally
       order: 2;
+      padding-bottom: 2.5rem;
+
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 52%;
+        left: 38%;
+        transform: translate(-50%, -50%);
+        width: 145%;
+        aspect-ratio: 1.618 / 1;
+        background-image: url("../images/golden-spiral.svg");
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        filter: grayscale(100%) brightness(350%);
+        opacity: 0.14;
+        pointer-events: none;
+        z-index: -1;
+      }
     }
   }
 
   &-copy-block {
     position: relative;
-    padding-top: 1.25rem;
-  }
-
-  &-starburst {
-    display: block;
-    text-align: right;
-    color: $secondary;
-    font-size: 1.35rem;
-    margin-bottom: 0.75rem;
+    padding-top: 0.5rem;
+    order: 3;
 
     @include mq-tab {
-      display: none;
+      padding-top: 0;
+      max-width: 34ch;
+      order: unset;
+    }
+
+    // Styles the circular text + flower burst container
+    .circlediv {
+      position: absolute;
+      top: 0.25rem;
+      right: 0;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+
+      @include mq-tab {
+        display: none;
+      }
+
+      .circleTextCld {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        transform: rotate(20deg);
+
+        textPath {
+          position: static;
+          fill: rgba($light, 0.65);
+          font-family: $body-font;
+          font-size: 16px;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+        }
+      }
+
+      img.about-star {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
     }
   }
 
   &-subhead {
-    display: none;
+    font-family: $heading;
+    font-size: $fs-md;
+    font-weight: 400;
+    color: $light;
+    max-width: 7ch;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
 
     @include mq-tab {
-      display: block;
-      font-family: $heading;
-      font-size: $fs-md;
-      font-weight: 400;
-      color: $light;
+      max-width: none;
       margin: 1.5rem 0 0.75rem;
     }
   }
 
+
   &-text {
     font-size: $fs-sm;
-    color: $fadedlight;
+    color: $secondary;
     line-height: 1.65;
   }
 
-  &-side-desktop {
+   &-side-desktop {
     display: none;
 
     @include mq-tab {
+      position: relative;
       @include flex(column, space-between, flex-end, nowrap, 1.5rem);
       order: 3;
       height: 100%;
     }
 
+    .about-small-media {
+      position: relative;
+      width: 200px;
+      height: 245px;
+    }
+
+    .circlediv--desktop {
+      position: absolute;
+      top: -64px;
+      left: -68px;
+      width: 118px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transform: rotate(-20deg);
+      pointer-events: none;
+
+      .circleTextCld {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+
+        textPath {
+          fill: rgba($light, 0.7);
+          font-family: $body-font;
+          font-size: $fs-sm;
+          letter-spacing: 0.24em;
+          text-transform: uppercase;
+        }
+      }
+
+      img.about-star {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+      }
+    }
+
+    .about-img-small-wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
     .about-img-small {
-      width: 190px;
-      height: 220px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
+      transform: scale(3.8);
+      transform-origin: 92% 96%;
     }
-.about-circle-link {
-  @include flex(column, center, center, nowrap, 1.25rem);
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  border: 1px solid rgba($light, 0.25);
-  color: $light;
-  font-family: $heading;
-  font-size: 0.95rem;
-  font-weight: 400;
-  line-height: 1.3;
-  text-decoration: none;
-  transition: border-color 0.25s ease, transform 0.25s ease;
 
-  &:visited {
-    color: $light;
-  }
 
-  .about-circle-text {
-    @include flex(column, center, center, nowrap, 0.1rem);
+    .about-circle-link {
+      @include flex(column, center, center, nowrap, 1.25rem);
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1px solid rgba($light, 0.25);
+      color: $light;
+      font-family: $heading;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: border-color 0.25s ease, transform 0.25s ease;
 
-    .about-circle-highlight {
-      color: $secondary;
-      align-self: flex-start;
-      margin-left: -0.75rem;
-    }
-  }
+      &:visited {
+        color: $light;
+      }
 
-  .about-circle-arrow {
-    color: $secondary;
-    transition: transform 0.25s ease;
-  }
+      .about-circle-text {
+        @include flex(column, center, center, nowrap, 0.1rem);
 
-  &:hover,
-  &:focus,
-  &:active {
-    color: $light;
-    border-color: $secondary;
+        .about-circle-highlight {
+          color: $secondary;
+          align-self: flex-start;
+          margin-left: -0.75rem;
+        }
+      }
 
-    .about-circle-arrow {
-      transform: translateY(4px);
+      .about-circle-arrow {
+        color: $secondary;
+        transition: transform 0.25s ease;
+      }
+
+      #{$link-hover-selector} {
+        color: $light;
+        border-color: $secondary;
+
+        .about-circle-arrow {
+          transform: translateY(4px);
+        }
+      }
     }
   }
 }
-  }
-}
+
+
 
 /* ================= ROOMS SECTION ================= */
 .rooms {

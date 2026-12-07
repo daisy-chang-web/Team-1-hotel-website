@@ -112,11 +112,12 @@
     <section id="about" class="about">
       <div class="container">
         <div class="about-grid">
+          <div class="about-img-main-wrap">
           <img
             class="about-img-main"
             src="images/hotel-lobby-lounge-vertical.jpg"
             alt="BankHotel lounge seating"
-          />
+          /></div>
 
           <div class="about-center-col">
             <h2 class="about-heading">
@@ -124,8 +125,22 @@
               <span class="line-2">Us</span>
             </h2>
 
-            <div class="about-copy-block">
-              <span class="about-starburst" aria-hidden="true">✦</span>
+            
+              <div class="about-copy-block" aria-hidden="true"><div class="circlediv">
+          <svg class="circleTextCld" viewBox="0 0 200 200" aria-label="Your text here">
+            <defs>
+              <path id="circlePathCld" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+            </defs>
+            <text>
+              <textPath class="about-star" href="#circlePathCld" startOffset="0%">
+                Premium rooms. Bank hotel.
+              </textPath>
+            </text>
+          </svg>
+
+          <img class="about-star" src="images/decor-flower-burst.svg">
+
+        </div>
               <h3 class="about-subhead">High Quality</h3>
               <p class="about-text">
                 The five-star Bank Hotel was reopened to visitors in 2016. The building was renovated and modernized to meet the expectations of the most demanding guests. We offer luxurious rooms, numerous facilities, and exceptional service.
@@ -133,12 +148,31 @@
             </div>
           </div>
 
-          <div class="about-side-desktop">
-            <img
-              class="about-img-small"
-              src="images/hotel-lobby-seating-area.jpg"
-              alt="Interior table detail"
-            />
+
+          
+
+<div class="about-side-desktop">
+  <!-- Desktop circular badge -->  
+   <div class="about-small-media">
+  <div class="circlediv circlediv--desktop">
+    <svg class="circleTextCld" viewBox="0 0 200 200" aria-label="Premium rooms. Bank hotel.">
+      <defs>
+        <path id="circlePathDesktop" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+      </defs>
+      <text>
+        <textPath href="#circlePathDesktop" startOffset="0%">
+          Premium rooms. Bank hotel
+        </textPath>
+      </text>
+    </svg>
+    <img class="about-star" src="images/decor-flower-burst.svg" alt="" />
+  </div>
+
+  <div class="about-img-small-wrap">
+    <img class="about-img-small" src="images/hotel-lobby-lounge-vertical.jpg" alt="Interior table detail" />
+  </div>
+</div>
+
 <a href="#rooms" class="about-circle-link">
   <span class="about-circle-text">
     <span class="about-circle-highlight">Rooms</span>
