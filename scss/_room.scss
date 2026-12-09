@@ -1,3 +1,471 @@
-@use 'variables' as *;
-@use 'mixins' as *;
-@use 'placeholders' as *;
+@use "variables" as *;
+@use "mixins" as *;
+@use "placeholders" as *;
+
+// Banner Section
+.room-banner {
+  position: relative;
+  min-height: clamp(30rem, 70vh, 50rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(8rem, 12vw, 12rem) clamp(1.5rem, 4vw, 4rem)
+    clamp(1.5rem, 4vw, 4rem);
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.35)),
+      url("../images/superior-bedroom-wood-wall.jpg") center / cover no-repeat;
+    transform: scaleX(-1);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    bottom: clamp(7.5rem, 17.5vh, 12.5rem);
+    background: url("../images/simple-wave.svg") center bottom / 100% auto
+      no-repeat;
+
+    @include mq-tab {
+      display: none;
+    }
+  }
+
+  h1.room-banner-title {
+    margin: 0;
+    color: $secondary;
+    font-family: $heading;
+    font-size: $fs-3xl;
+    font-weight: normal;
+    width: 70%;
+    line-height: 0.85;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+
+    @include mq-tab {
+      font-size: clamp(2.5rem, 8.3vw, 5.75rem);
+      width: 50%;
+    }
+  }
+
+  .book-room {
+    position: relative;
+    z-index: 1;
+    max-width: 10rem;
+    height: clamp(6rem, 12vw, 9rem);
+    text-wrap: nowrap;
+    border-radius: 50%;
+    padding: $padding;
+    border: none;
+    margin-top: 17rem;
+    color: $primary;
+    background: $secondary;
+    font-size: $fs-md;
+
+    @include mq-tab {
+      border-radius: 0;
+      clip-path: polygon(
+        50% 0%,
+        80% 10%,
+        100% 35%,
+        100% 65%,
+        80% 90%,
+        50% 100%,
+        20% 90%,
+        0% 65%,
+        0% 35%,
+        20% 10%
+      );
+    }
+  }
+}
+
+p.room-banner-description {
+  display: none;
+  color: $secondary;
+  font-family: $body-font;
+  font-size: clamp(1.14rem, 1.2vw, 1.25rem);
+  width: clamp(10rem, 40vh, 35rem);
+  height: auto;
+  line-height: 1.25;
+  position: absolute;
+  z-index: 1;
+  top: clamp(23rem, 45vh, 60rem);
+  left: clamp(1.5rem, 4vw, 4rem);
+  margin: 0;
+
+  @include mq-tab {
+    display: block;
+  }
+
+  @include mq-laptop {
+    top: clamp(23rem, 65vh, 60rem);
+  }
+}
+
+// Banner Section Navbar
+
+.rooms-page #header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  background: transparent;
+  color: $light;
+  box-sizing: border-box;
+
+  @include mq-tab {
+    background: $primary;
+  }
+}
+
+.rooms-page #header nav {
+  background: transparent;
+}
+
+.rooms-page.show #header,
+nav.nav {
+  background: $primary;
+}
+
+.rooms-page #header span.top-line-room,
+.rooms-page #header span.bottom-line-room {
+  background-color: $primary;
+
+  @include mq-tab {
+    background-color: $light;
+  }
+}
+
+.rooms-page.show #header span.bottom-line-room,
+.rooms-page.show #header span.top-line-room {
+  background-color: $light;
+}
+
+.rooms-page.show #header p.room-logo a {
+  color: $light;
+}
+
+.rooms-page #header p.room-logo a {
+  color: $primary;
+  font-weight: 600;
+
+  @include mq-tab {
+    color: $light;
+  }
+}
+
+// Room About Section
+
+section.room-about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  padding: 5.25rem 0 0 0;
+  position: relative;
+  isolation: isolate;
+
+  @include mq-tab {
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 2rem;
+    padding: 5.25rem 0.75rem 0 0.75rem;
+  }
+
+  @include mq-laptop {
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 2rem;
+    padding: 5.25rem 7.75rem 0 7.75rem;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    opacity: 0.2;
+    transform: scaleX(-1);
+    width: 100%;
+    height: 100%;
+    left: 0;
+    bottom: 38.5rem;
+    background: url("../images/simple-wave.svg") center bottom / 100% auto
+      no-repeat;
+
+    @include mq-tab {
+      bottom: 32.5rem;
+    }
+
+    @include mq-laptop {
+      bottom: 26.5rem;
+    }
+  }
+}
+
+section.room-about img {
+  @include mq-tab {
+    grid-column: 1/-1;
+  }
+}
+
+.room-about-first-text {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.85rem 0 0.85rem;
+  max-width: 40rem;
+  min-height: 10rem;
+  margin: 0 auto;
+
+  @include mq-tab {
+    margin: 0;
+  }
+}
+
+.room-about-start-year {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 4rem;
+  width: 11.95rem;
+  border: 1px solid #fffcf654;
+  gap: 0.95rem;
+  font-size: $fs-sm;
+  border-radius: 6.125rem;
+  padding: 0.15rem 0.5rem;
+  font-family: $heading;
+
+  @include mq-tab {
+    align-self: flex-start;
+    order: -1;
+  }
+}
+
+.room-about-first-text-p {
+  font-family: $heading;
+  font-size: $fs-xl;
+
+  @include mq-tab {
+    font-family: $body-font;
+    font-size: $fs-md;
+    width: 25rem;
+  }
+}
+
+.room-about-second-text {
+  padding: 0 0.85rem 0 0.85rem;
+  max-width: 40rem;
+  min-height: 10rem;
+  margin: 0 auto;
+  font-size: $fs-sm;
+
+  @include mq-tab {
+    width: 20rem;
+    margin-top: 5.5rem;
+  }
+}
+
+.room-about-heading {
+  font-weight: 400;
+  color: $attention;
+  margin: 0 0 -0.95rem 0.85rem;
+  font-size: $fs-2xl;
+
+  @include mq-tab {
+    margin: 0 0 0.95rem 0;
+    font-size: $fs-xl;
+  }
+}
+
+.room-about-image {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+
+// Room Design Section
+
+.room-design {
+  background-color: $light;
+  display: grid;
+  grid-template-columns: 1fr;
+  color: $primary;
+  gap: 5rem;
+  padding-top: 7.5rem;
+  position: relative;
+  isolation: isolate;
+
+  @include mq-tab {
+    grid-template-columns: 1fr 1fr;
+    padding: 5.25rem 0.87rem;
+    margin: 0 auto;
+    gap: 10rem;
+  }
+
+   @include mq-laptop{
+    padding: 5.25rem 7.87rem;
+    
+  }
+}
+
+.room-design-bathImage-div {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: fit-content;
+  
+}
+
+.room-design-bathImage-div p{
+  padding: 0 0.85rem;
+
+  @include mq-tab {
+    padding: 0;
+  }
+}
+
+h2.room-design-h2 {
+  font-size: 45px;
+  font-weight: 300;
+  padding: 0 0.85rem;
+  margin: 0;
+
+  @include mq-tab {
+    padding: 0;
+  }
+}
+
+.crop {
+  position: relative;
+  overflow: hidden;
+  width: 100%; 
+  margin-bottom: 2rem; 
+
+  @include mq-tab {
+    align-self: flex-start;
+    order: -1;
+  }
+}
+
+.crop img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;       
+}
+
+/* first card: bathtub and window */
+.crop--bath {
+  aspect-ratio: 1 / 1;
+}
+.crop--bath img {
+  width: 231%;           
+  left: -48%;            
+  top: -24%;             
+}
+
+/* second card: mirror and vanity */
+.crop--mirror {
+  aspect-ratio: 4 / 5;
+  display: none;
+
+  @include mq-tab {
+    display: block;
+  }
+}
+
+.crop--mirror img {
+  width: 307%;
+  left: -3%;
+  top: -15%;
+}
+
+div.room-design-path {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 4rem;
+  width: 9.95rem;
+  border: 1px solid #36343054;
+  font-size: 20px;
+  color: $primary;
+  border-radius: 6.125rem;
+  padding: 0.15rem 0.5rem;
+  margin: -5rem  0 5rem 1.2rem;
+
+  @include mq-tab {
+     width: 11.95rem;
+     margin: -10rem  0 0.5rem 1.2rem;
+  }
+}
+
+div.room-design-path span {
+   color: $attention;
+}
+
+.mirror-under-text{
+  padding: 0 0.85rem;
+  width: 27rem;
+
+  @include mq-tab {
+    padding: 0;
+    width:20rem;
+  }
+}
+
+.circlediv.logo-over-text {
+  position: absolute;
+  bottom: -22%;
+  right: 2.5%;
+  width: clamp(90px, 28%, 150px);
+  height: 120px;
+  margin: 0;              
+  z-index: 1;
+
+  @include mq-tab {
+    transform: scaleX(-1); 
+    bottom: 0%;
+    height: 110px;
+    top: 2%;
+    left: 90%;
+  }
+  
+}
+.circlediv.logo-over-text svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+textPath.room-page-circleText-color{
+    fill: $primary ;   
+}
+
+// get in tech part in room page
+
+a.phone-number-room {
+  color: $primary;
+  text-decoration: underline;
+ font-size: $fs-xl;
+}
+
+a.phone-number-room:hover{
+  color: $secondary;
+}
+
+address.addrees-color-room {
+   color: $primary;
+   font-family: $heading;
+}
+

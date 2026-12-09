@@ -61,12 +61,204 @@
 
     <main>
       <!-- Dev 2 : top of home page  ------------------------------->
-      <section class="hero">
-        <h1>BankHotel</h1>
-      </section>
+ <!-- Home SECTION -->
+    <section class="home">
+      <div class="container">
+        <div class="home-top">
+          <div>
+            <h1 class="brand-title">Bank<span>Hotel</span></h1>
+            <p class="home-subtitle">Rooms // Restaurant // Congress Hall // Wine Bar</p>
+          </div>
+          <div class="home-meta-desktop">
+            <div class="since-badge">Since 1973</div>
+            <p class="home-desc">
+              The five-star hotel in a beautiful European city with a modern restaurant, conference hall, and art-bar.
+            </p>
+          </div>
+        </div>
+
+        <div class="home-media-wrapper">
+          <img
+            class="home-image"
+            src="images/superior-bedroom-wood-wall.jpg"
+            alt="BankHotel luxury bedroom suite"
+          />
+          <a href="#rooms" class="gold-circle-btn">Book Room</a>
+
+          <form class="booking-bar" action="#rooms">
+            <label class="booking-field">
+              <span>Check in</span>
+              <input type="date" name="checkin" aria-label="Check in date" />
+            </label>
+            <label class="booking-field">
+              <span>Check out</span>
+              <input type="date" name="checkout" aria-label="Check out date" />
+            </label>
+            <button class="booking-submit" type="submit">Book Room</button>
+          </form>
+        </div>
+
+        <div class="home-footer">
+          <div>
+            <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a><br />
+            <span class="home-address">1 Some Street, Vancouver, Canada</span>
+          </div>
+          <div>Art &amp; Congress Hall</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <img
+            class="about-img-main"
+            src="images/hotel-lobby-lounge-vertical.jpg"
+            alt="BankHotel lounge seating"
+          />
+
+          <div class="about-center-col">
+            <h2 class="about-heading">
+              <span class="line-1">About</span>
+              <span class="line-2">Us</span>
+            </h2>
+
+            <div class="about-copy-block">
+              <span class="about-starburst" aria-hidden="true">✦</span>
+              <h3 class="about-subhead">High Quality</h3>
+              <p class="about-text">
+                The five-star Bank Hotel was reopened to visitors in 2016. The building was renovated and modernized to meet the expectations of the most demanding guests. We offer luxurious rooms, numerous facilities, and exceptional service.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-side-desktop">
+            <img
+              class="about-img-small"
+              src="images/hotel-lobby-seating-area.jpg"
+              alt="Interior table detail"
+            />
+<a href="#rooms" class="about-circle-link">
+  <span class="about-circle-text">
+    <span class="about-circle-highlight">Rooms</span>
+    <span>and</span>
+    <span>apartments</span>
+  </span>
+  <svg class="about-circle-arrow" width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://w3.org" aria-hidden="true">
+    <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOMS SECTION -->
+    <section id="rooms" class="rooms">
+      <div class="container">
+        <div class="rooms-top-row">
+          <span class="rooms-count">70<br />Rooms</span>
+        </div>
+
+        <div class="rooms-header">
+          <h2 class="rooms-title">Rooms &amp;<br />Apartments</h2>
+          <p class="rooms-note">
+            All room decoration was made with ecological certified and safe materials.
+          </p>
+        </div>
+
+        <div class="room-showcase">
+          <div class="room-thumb-desktop">
+            <img
+              src="images/apartment-kitchen-dining-vase.jpg"
+              alt="Room floral and seating preview"
+            />
+            <button class="room-next-btn" type="button" aria-label="Next room">→</button>
+          </div>
+
+          <div class="room-main-col">
+            <img
+              class="room-main-img"
+              src="images/superior-bedroom-wood-wall.jpg"
+              alt="Superior Twin bedroom"
+            />
+            <a href="#book" class="gold-circle-btn">Book Room</a>
+            <div class="room-pagination"><strong>01</strong> &nbsp;/&nbsp; 04</div>
+          </div>
+
+          <div class="room-details-mobile">
+            <div class="since-badge-desktop">Since 1973</div>
+            <h3 class="room-name">Superior Twin</h3>
+            <div class="room-bottom-split">
+              <button class="room-next-btn" type="button" aria-label="Next room">→</button>
+              <p class="room-desc">
+                The Superior Twin is a cozy room where you will feel at home. The spacious and airy room is equipped with all modern amenities and has a beautiful view from the terrace and balcony.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+      <!-- Dev 2 : end of home page  ------------------------------->
 
       <!-- Dev 3 : bottom of home page ------------------------------------>
+<section id="our-facilities">
+  <div id="facilityzone">
+    <h4>ART &amp; CONGRESS <br />HALL</h4>
+    <span>OUR</span>
+    <span>FACI</span>
+    <span offset="1">LITIES</span>
+  </div>
 
+    <div>
+      <p>Bank Hotel offers you a inside range of additional services and facilities. Visit out restaurant to try exclusive meals, book a conference hall to organize a business meeting, or relax in the art-bar.</p>
+    </div>
+
+    <!--selections for dev 3-->
+
+  <details class="restaurant">
+    <summary>
+    <h2>01</h2>
+    <h2>Ice Restaurant</h2>
+    </summary>
+    <p>The hotel's exclusive infrastructure is complemented by the unique atmosphere of the Safe Restaurant. Author's menu, extensive wine card, and live music will set you for the correct mood.</p>
+  </details>
+
+<details class="con-hall">
+    <summary>
+    <h2>02</h2>
+    <h2>Conference Hall</h2>
+    </summary>
+    <p>The Conference Hall is perfect for hosting business meetings and events.</p>
+  </details>
+
+  <details class="wine-bar">
+    <summary>
+    <h2>03</h2>
+    <h2>Wine Bar "Reserve"</h2>
+    </summary>
+    <p>The Wine Bar "Reserve" offers a selection of premium wines and spirits in a sophisticated setting.</p>
+  </details>
+      <!-- dev 3 apartments-->
+
+  <div class="apartments">
+    <h1>BEST</h1>
+    <h1>APARTMENTS</h1>
+    <p>ALL ROOM DECORATION WAS MADE WITH ECOLOGICAL CERTIFIED AND SAFE MATERIALS.</p>
+  </div>
+
+  <div id="facilityzone">
+    <h4>ART &amp; CONGRESS <br />HALL</h4>
+    <span>OUR GALLERY</span>
+  </div>
+
+  <div>
+    <p>Explore our spacious rooms with the gorgeous view to the historical part of the city. Each room has an exlusive interior design decorated with modern art pieces that will make your stay unforgettable.</p>
+    <h6>It is our pleasure to meet your most unrealistic expectations.</h6>
+  </div>
+</section>
       <!-- get in touch (global) -->
       <section class="get-in-touch get-in-touch--change">
         <div class="contact-banner-info">
@@ -123,7 +315,7 @@
     <footer class="footer footer--change">
       <div class="footer-container">
         <section class="footer-about footer-section">
-          <h2><span class="footer-slash">/</span>About us</h2>
+          <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
           <div class="footer-textbox">
             <p>
               The five-star hotel in a beautiful European city with a modern
@@ -136,7 +328,7 @@
         </section>
 
         <section class="footer-news footer-section">
-          <h2><span class="footer-slash">/</span>News</h2>
+          <h2><span class="footer-slash" aria-hidden="true">/</span>News</h2>
           <div class="footer-textbox">
             <p>
               Sign up to our newsletter not to miss exclusive offers and
@@ -158,7 +350,7 @@
         </section>
 
         <section class="footer-social footer-section mobile-disappear">
-          <h2><span class="footer-slash">/</span>Social</h2>
+          <h2><span class="footer-slash" aria-hidden="true">/</span>Social</h2>
 
           <nav class="footer-social-list" aria-label="Social media">
             <ul>
