@@ -24,21 +24,6 @@
   }
 }
 
-.facility{
-    font-size: clamp(3rem, 8vw, 8rem);
-    font-weight: 800;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    color: #364b44;
-}
-
-.facility span {
-    display: block;
-}
-
-.facility .offset {
-    margin-left: 1.5em;
-}
 // hero ---------------------------------------------------------------
 .hero {
   position: relative;
@@ -68,6 +53,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
+      background-image: url("../images/golden-spiral.svg");
       background-repeat: no-repeat;
       background-size: 150% auto;
       background-position: top right;
