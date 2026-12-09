@@ -61,57 +61,72 @@
 
     <main>
       <!-- Dev 2 : top of home page  ------------------------------->
- <!-- Home SECTION -->
-    <section class="home">
-      <div class="container">
-        <div class="home-top">
-          <div>
-            <h1 class="brand-title">Bank<span>Hotel</span></h1>
-            <p class="home-subtitle">Rooms // Restaurant // Congress Hall // Wine Bar</p>
-          </div>
-          <div class="home-meta-desktop">
-            <div class="since-badge">Since 1973</div>
-            <p class="home-desc">
-              The five-star hotel in a beautiful European city with a modern restaurant, conference hall, and art-bar.
-            </p>
-          </div>
-        </div>
-
-        <div class="home-media-wrapper">
-          <img
-            class="home-image"
-            src="images/superior-bedroom-wood-wall.jpg"
-            alt="BankHotel luxury bedroom suite"
-          />
-          <a href="#rooms" class="gold-circle-btn">Book Room</a>
-
-          <form class="booking-bar" action="#rooms">
-            <label class="booking-field">
-              <span>Check in</span>
-              <input type="date" name="checkin" aria-label="Check in date" />
-            </label>
-            <label class="booking-field">
-              <span>Check out</span>
-              <input type="date" name="checkout" aria-label="Check out date" />
-            </label>
-            <button class="booking-submit" type="submit">Book Room</button>
-          </form>
-        </div>
-
-        <div class="home-footer">
-          <div>
-            <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a><br />
-            <span class="home-address">1 Some Street, Vancouver, Canada</span>
-          </div>
-          <div>Art &amp; Congress Hall</div>
-        </div>
+<!-- ================= HOME SECTION ================= -->
+<section class="home">
+  <div class="container">
+    <!-- Home Top Header & Meta Row -->
+    <div class="home-top">
+      <!-- Item 1: Brand Title & Subtitle -->
+      <div class="home-brand-col">
+        <h1 class="brand-title">Bank<span>Hotel</span></h1>
+        <p class="home-subtitle">ROOMS // RESTAURANT // CONGRESS HALL // WINE BAR</p>
       </div>
-    </section>
 
-    <!-- ABOUT SECTION -->
+      <!-- Item 2: Middle Meta Column -->
+      <div class="home-meta-desktop">
+        <div class="since-badge">Since 1973</div>
+        <p class="home-desc">
+          The luxurious hotel in the most beautiful European city with an exclusive restaurant, conference-hall, and art-bar.
+        </p>
+      </div>
+
+      <!-- Item 3: Far-Right Scroll Circle -->
+      <a href="#about" class="home-scroll-btn" aria-label="Scroll to About section">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 5L7 10L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Home Hero Media & Booking Bar Section -->
+    <div class="home-media-wrapper">
+      <img
+        class="home-image"
+        src="images/superior-bedroom-wood-wall.jpg"
+        alt="BankHotel luxury bedroom suite"
+      />
+      <a href="#rooms" class="gold-circle-btn">Book Room</a>
+
+      <form class="booking-bar" action="#rooms">
+        <label class="booking-field">
+          <span>Check in</span>
+          <input type="date" name="checkin" aria-label="Check in date" />
+        </label>
+        <label class="booking-field">
+          <span>Check out</span>
+          <input type="date" name="checkout" aria-label="Check out date" />
+        </label>
+        <button class="booking-submit" type="submit">Book Room</button>
+      </form>
+    </div>
+
+    <!-- Home Footer Contact & Location Row -->
+    <div class="home-footer">
+      <div>
+        <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a><br />
+        <span class="home-address">1 Some Street, Vancouver, Canada</span>
+      </div>
+      <div>Art &amp; Congress Hall</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT SECTION ================= -->
     <section id="about" class="about">
       <div class="container">
+        <p class="about-eyebrow">ART &amp; CONGRESS<br>HALL</p>
         <div class="about-grid">
+          <!-- Column 1: Main Featured Interior Photo -->
           <div class="about-img-main-wrap">
           <img
             class="about-img-main"
@@ -119,6 +134,7 @@
             alt="BankHotel lounge seating"
           /></div>
 
+ <!-- Column 2: Heading, Circular Stamp & Copy Block -->
           <div class="about-center-col">
             <h2 class="about-heading">
               <span class="line-1">About</span>
@@ -126,7 +142,9 @@
             </h2>
 
             
-              <div class="about-copy-block" aria-hidden="true"><div class="circlediv">
+              <div class="about-copy-block" aria-hidden="true">
+                <!-- Mobile Circular Badge & Starburst -->
+                <div class="circlediv">
           <svg class="circleTextCld" viewBox="0 0 200 200" aria-label="Your text here">
             <defs>
               <path id="circlePathCld" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
@@ -148,9 +166,7 @@
             </div>
           </div>
 
-
-          
-
+<!-- Column 3: Desktop Secondary Photo, Stamp & Circular CTA Link -->
 <div class="about-side-desktop">
   <!-- Desktop circular badge -->  
    <div class="about-small-media">
@@ -173,6 +189,7 @@
   </div>
 </div>
 
+ <!-- Circular Anchor Link to Rooms -->
 <a href="#rooms" class="about-circle-link">
   <span class="about-circle-text">
     <span class="about-circle-highlight">Rooms</span>
@@ -189,51 +206,56 @@
       </div>
     </section>
 
-    <!-- ROOMS SECTION -->
+<!-- ================= ROOMS SECTION ================= -->
     <section id="rooms" class="rooms">
       <div class="container">
+        <!-- Mobile Top Room Counter -->
         <div class="rooms-top-row">
           <span class="rooms-count">70<br />Rooms</span>
         </div>
 
+        <!-- Rooms Section Header & Design Note -->
         <div class="rooms-header">
-          <h2 class="rooms-title">Rooms &amp;<br />Apartments</h2>
+          <h2 class="rooms-title">Rooms <br />&amp; Apartments</h2>
           <p class="rooms-note">
             All room decoration was made with ecological certified and safe materials.
           </p>
         </div>
-
+<!-- Rooms 3-Column Showcase -->
         <div class="room-showcase">
-          <div class="room-thumb-desktop">
-            <img
-              src="images/apartment-kitchen-dining-vase.jpg"
-              alt="Room floral and seating preview"
-            />
-            <button class="room-next-btn" type="button" aria-label="Next room">→</button>
-          </div>
+          <!-- Column 1 (Desktop): Secondary Preview Thumbnail & Next Arrow -->
+  <div class="room-thumb-desktop">
+    <img src="images/apartment-kitchen-dining-vase.jpg" alt="Room interior detail">
+    <button class="room-next-btn room-next-btn--desktop" type="button" aria-label="Next room">
+      <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
+    </button>
+  </div>
+<!-- Column 3 (Desktop) / First (Mobile): Main Room Photo & Gold CTA -->
+  <div class="room-main-col">
+    <img src="images/superior-bedroom-wood-wall.jpg" alt="Superior Twin bedroom" class="room-main-img">
+    <a href="#book" class="gold-circle-btn">Book Room</a>
+  </div>
 
-          <div class="room-main-col">
-            <img
-              class="room-main-img"
-              src="images/superior-bedroom-wood-wall.jpg"
-              alt="Superior Twin bedroom"
-            />
-            <a href="#book" class="gold-circle-btn">Book Room</a>
-            <div class="room-pagination"><strong>01</strong> &nbsp;/&nbsp; 04</div>
-          </div>
+  <!-- Column 2 (Desktop): Heritage Badge, Room Description & Pagination -->
+  <div class="room-details-mobile">
+    <div class="since-badge-desktop">Since 1973</div>
 
-          <div class="room-details-mobile">
-            <div class="since-badge-desktop">Since 1973</div>
-            <h3 class="room-name">Superior Twin</h3>
-            <div class="room-bottom-split">
-              <button class="room-next-btn" type="button" aria-label="Next room">→</button>
-              <p class="room-desc">
-                The Superior Twin is a cozy room where you will feel at home. The spacious and airy room is equipped with all modern amenities and has a beautiful view from the terrace and balcony.
-              </p>
-            </div>
-          </div>
-        </div>
+    <div class="room-copy-group">
+      <h3 class="room-name">Superior Twin</h3>
+      <div class="room-bottom-split">
+        <button class="room-next-btn" type="button" aria-label="Next room">
+          <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
+        </button>
+        <p class="room-desc">
+          The Superior twin is perfect for those who plan to stay long. The spacious and bright room is equipped with deluxe Italian furniture and has a beautiful view to the historical part of the city. Stylish interior design and comfortable beds will make your stay cozy and pleasant.
+        </p>
       </div>
+    </div>
+<!-- Room Counter Pagination -->
+    <div class="room-pagination"><strong>01</strong> / 04</div>
+  </div>
+</div>
+
     </section>
       <!-- Dev 2 : end of home page  ------------------------------->
 
