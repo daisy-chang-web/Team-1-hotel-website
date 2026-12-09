@@ -68,7 +68,7 @@
 
   .flower {
     position: absolute;
-    top: 4.2rem;
+    top: 5.3rem;
     left: 2rem;
     width: 1.125rem;
     height: auto;
@@ -129,7 +129,7 @@
     .food {
       justify-self: start;
       width: 100%;
-      max-width: 18rem;
+      max-width: 13rem;
       aspect-ratio: 3 / 2;
       margin: 0;
     }
@@ -139,7 +139,7 @@
       grid-area: barlady;
       align-self: start;
       width: 100%;
-      max-width: 18rem;
+      max-width: 13rem;
       aspect-ratio: 3 / 2;
       object-fit: cover;
       justify-self: end;
@@ -147,14 +147,15 @@
 
     .flower {
       top: 6.4rem;
-      left: 54%;
+      left: 36%;
       width: 1.5rem;
     }
 
     .facilities-copy {
       justify-self: start;
-      width: min(100%, 22rem);
+      width: min(100%, 12rem);
       margin: 0;
+      font-size: 0.75rem;
     }
   }
 }
