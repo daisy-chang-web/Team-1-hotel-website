@@ -542,6 +542,7 @@ overflow-x: clip;
     box-sizing: border-box;
   }
 
+  // Mobile-only top room count
   &-top-row {
     @include flex(row, flex-end, center, nowrap, 0);
     margin-bottom: 1rem;
@@ -560,6 +561,7 @@ overflow-x: clip;
     line-height: 1.35;
   }
 
+  // Section Header
   &-header {
     width: 100%;
     margin-bottom: 2.5rem;
@@ -577,7 +579,8 @@ overflow-x: clip;
     line-height: 0.92;
     text-transform: uppercase;
     color: $primary;
-    margin-bottom: 0 0 1.15rem;
+    margin: 0 0 1.15rem; // Fixed typo (was margin-bottom: 0 0 1.15rem)
+
     @include mq-tab {
       margin-bottom: 0;
     }
@@ -591,12 +594,14 @@ overflow-x: clip;
     color: $primary;
     max-width: 23.75rem;
     line-height: 1.45;
+
     @include mq-tab {
       max-width: 16.875rem;
       padding-top: 0;
     }
   }
 
+  // 3-Column Showcase Wrapper
   .room-showcase {
     width: 100%;
     @include flex(column, flex-start, stretch, nowrap, 1.25rem);
@@ -609,6 +614,7 @@ overflow-x: clip;
     }
   }
 
+  // Column 1 (Desktop): Secondary Preview Thumbnail & Desktop Next Button
   .room-thumb-desktop {
     display: none;
 
@@ -635,6 +641,7 @@ overflow-x: clip;
     }
   }
 
+  // Column 3 (Desktop) / First (Mobile): Main Room Photo & Gold CTA
   .room-main-col {
     position: relative;
     order: 1;
@@ -645,10 +652,10 @@ overflow-x: clip;
 
     .room-main-img {
       display: block;
-      aspect-ratio: 19 / 20; // ~370x390 on a phone
+      aspect-ratio: 19 / 20;
       width: 100%;
       object-fit: cover;
-      object-position: 65% center; // mobile photo (dining area): keep the vase in frame
+      object-position: 65% center;
 
       @include mq-tab {
         aspect-ratio: auto;
@@ -670,6 +677,8 @@ overflow-x: clip;
       right: 2.25rem;
     }
   }
+
+  // Column 2 (Desktop): Heritage Badge, Room Description & Pagination
   // On mobile, display: contents flattens children into .room-showcase so order works
   .room-details-mobile {
     display: contents;
@@ -685,21 +694,21 @@ overflow-x: clip;
     display: none;
 
     @include mq-tab {
-      @include flex(row, center, center, nowrap, 0.65rem);
+      @include flex(row, center, center, nowrap, 0.5rem);
       white-space: nowrap;
       width: fit-content;
       border: 1px solid rgba($primary, 0.25);
       border-radius: 999px;
-      padding: 0.65rem 1.65rem;
+      padding: 0.45rem 1.1rem;
       font-size: $fs-sm;
+      margin-bottom: 1.5rem;
 
       &::before {
         content: '';
-        background: url('../images/decor-starburst-eight-point.svg') no-repeat
-          center / contain;
+        background: url('../images/decor-starburst-eight-point.svg') no-repeat center / contain;
         display: inline-block;
-        height: 2.5rem;
-        max-width: 2.5rem;
+        height: 1.875rem;
+        max-width: 1.875rem;
         aspect-ratio: 1;
         flex-shrink: 0;
       }
@@ -740,63 +749,6 @@ overflow-x: clip;
     font-size: $fs-lg;
     font-weight: 400;
     color: $primary;
-    margin-bottom: 1.5rem;
-  }
-
-  .room-bottom-split {
-    display: grid;
-    grid-template-columns: 4.75rem 1fr;
-    gap: 1.35rem;
-    align-items: start;
-
-    @include mq-tab {
-      display: block;
-
-      .room-next-btn {
-        display: none;
-      }
-    }
-  }
-
-  .room-details-mobile {
-    margin-top: 0.5rem;
-
-    @include mq-tab {
-      order: 2;
-    }
-  }
-
-  .since-badge-desktop {
-    display: none;
-
-    @include mq-tab {
-      @include flex(row, center, center, nowrap, 0.5rem);
-      white-space: nowrap;
-      width: fit-content;
-      border: 1px solid rgba($primary, 0.25);
-      border-radius: 999px;
-      padding: 0.45rem 1.1rem;
-      font-size: $fs-sm;
-      margin-bottom: 1.5rem;
-
-      &::before {
-        content: '';
-        background: url('../images/decor-starburst-eight-point.svg') no-repeat
-          center / contain;
-        display: inline-block;
-        height: 1.875rem;
-        max-width: 1.875rem;
-        aspect-ratio: 1;
-        flex-shrink: 0;
-      }
-    }
-  }
-
-  .room-name {
-    font-family: $heading;
-    font-size: $fs-lg;
-    font-weight: 400;
-    color: $primary;
     margin-bottom: 1.25rem;
   }
 
@@ -815,6 +767,7 @@ overflow-x: clip;
     }
   }
 
+  // Shared Next Button Styles (Mobile + Desktop)
   .room-next-btn {
     width: 4.25rem;
     height: 4.25rem;
@@ -836,22 +789,31 @@ overflow-x: clip;
       transition: transform 0.2s ease;
     }
 
-    @include mq-tab {
-      width: 6.25rem;
-      height: 6.25rem;
-    }
-
     #{$link-hover-selector} {
       border-color: $primary;
       transform: translateX(3px);
     }
   }
+
   .room-desc {
     font-size: $fs-sm;
     color: $primary;
     line-height: 1.6;
+
     @include mq-tab {
       max-width: 32ch;
+    }
+  }
+
+  // Smooth Fade Transitions for Gallery Slider
+  .room-thumb-desktop img,
+  .room-main-img,
+  .room-name,
+  .room-desc {
+    transition: opacity 0.25s ease;
+
+    &.is-fading {
+      opacity: 0;
     }
   }
 }
