@@ -74,7 +74,7 @@
     border-radius: 0.4rem;
     padding: 0.5rem 0.75rem;
     background-color: $light;
-    color: $text;
+    color: $primary;
     font-size: $fs-base;
   }
 
@@ -96,7 +96,7 @@
     gap: 0.5rem;
     border-radius: 0.4rem;
     background-color: $secondary;
-    color: black;
+    color: $primary;
     font-size: $fs-md;
     text-transform: uppercase;
     cursor: pointer;
@@ -111,7 +111,8 @@
 
 @include mq-tab {
   .contact-message {
-    padding: 5%;
+    padding: $padding-wide;
+    @include section-inline($padding-wide);
   }
 
   .contact-message-content {
@@ -121,20 +122,15 @@
   }
   .contact-message-title{
     text-align: center;
-    font-size: clamp(3rem, 6.5vw, 6.5rem);
+    font-size: $fs-2xl;
   }
 }
 
-@include mq-laptop {
-  .contact-message {
-    padding: $padding-wide;
-  }
-}
 
 .contact-faq {
   padding: 0;
   background-color: $light;
-  color: $text;
+  color: $primary;
 }
 
 .contact-faq-layout {
@@ -161,15 +157,20 @@
 
 .contact-faq-title {
   margin: 0 0 2rem;
-  color: $text;
+  color: $primary;
   font-size: $fs-2xl;
   font-weight: 400;
   text-align: center;
+
+  // remove the browser's dotted underline on <abbr>
+  abbr {
+    text-decoration: none;
+  }
 }
 
 
 .contact-faq-item {
-  border-bottom: 1px solid rgba($text, 0.14);
+  border-bottom: 1px solid rgba($primary, 0.14);
 
   summary {
     display: flex;
@@ -192,33 +193,18 @@
   }
 
   &[open] summary {
-    color: $text;
+    color: $primary;
   }
 }
 
+// same rotating arrow as the home page facilities accordion
 .contact-faq-icon {
-  display: grid;
-  width: 1.5rem;
-  height: 1.5rem;
-  place-items: center;
-  border-radius: 50%;
-
-  &::before {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    content: "";
-    transform: translateY(-0.1rem) rotate(45deg);
-  }
+  flex-shrink: 0;
+  width: 2rem;
+  transition: transform 0.3s ease;
 
   .contact-faq-item[open] & {
-    background-color: $text;
-    color: $light;
-
-    &::before {
-      transform: translateY(0.1rem) rotate(225deg);
-    }
+    transform: rotate(90deg);
   }
 }
 
@@ -235,10 +221,12 @@
 
 @include mq-tab {
   .contact-faq {
-    padding: 5%;
+    padding: $padding-wide;
+    @include section-inline($padding-wide);
   }
   .contact-faq-image {
     min-width: 28rem;
+    width: 80%;
     aspect-ratio: 4 / 5;
     align-items: center;
     justify-self: center;
@@ -251,13 +239,5 @@
   }
   .contact-faq-content{
     padding: 0;
-  }
-}
-@include mq-laptop{
-    .contact-faq {
-    padding: $padding-wide;
-  }
-  .contact-faq-image {
-    width: 80%;
   }
 }

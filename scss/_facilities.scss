@@ -11,10 +11,18 @@
   p,
   h1,
   h2,
-  .hands,
-  .chairdo {
+  .hands {
     margin-left: 1rem;
     margin-right: 1rem;
+
+    @include mq-tab {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @include mq-tab {
+    @include section-inline;
   }
 
   img {
@@ -87,7 +95,7 @@
   position: relative;
   font-size: $fs-sm;
   font-family: $body-font;
-  color: $fadedlight;
+  color: $light;
 
   @include mq-tab {
     margin-right: 5rem;
@@ -100,8 +108,8 @@
   }
 }
 
-// circle text badge ----------------------------------------------------
-.circlediv {
+// circle text badge (facilities page only - scoped so it doesn't leak onto other pages' circles)
+.facilities .circlediv {
   @include Circletext;
   right: 5%;
   bottom: 90%;
@@ -140,7 +148,7 @@
   }
 
   p {
-    color: $fadedlight;
+    color: $light;
     text-transform: none;
   }
 }

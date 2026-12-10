@@ -106,3 +106,13 @@ function closeMenu(){
         hamburger.setAttribute('aria-label', 'Open navigation');
     }
 }
+
+// Escape closes the mobile menu and returns focus to the hamburger
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && body.classList.contains('show')) {
+        closeMenu();
+        if (hamburger) {
+            hamburger.focus();
+        }
+    }
+});

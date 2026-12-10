@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact Page</title>
+    <title>BankHotel | Contact</title>
     <link rel="stylesheet" href="styles/styles.css" />
     <script src="scripts/script.js" defer></script>
   </head>
   <body>
+    <a class="screen-reader-text" href="#main">Skip to content</a>
     <header id="header" class="theme-dark">
       <p class="site-logo"><a href="index.html">BankHotel</a></p>
       <div>
@@ -31,15 +32,15 @@
           src="images/decor-starburst-eight-point.svg"
           width="36"
           height="36"
-          alt=""
+          alt="" aria-hidden="true"
         />
         <ul class="primary-navigation-list">
           <li><a href="index.html">Home</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="index.html#about">About</a></li>
           <li><a href="rooms.html">Rooms</a></li>
           <li><a href="facilities.html">Restaurant</a></li>
-          <li><a href="#conference-hall">Conference Hall</a></li>
-          <li><a href="contact.html">Contacts</a></li>
+          <li><a href="index.html#conference-hall">Conference Hall</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="mobile-menu-footer">
           <a class="mobile-phone-number" href="tel:+12345678910"
@@ -58,7 +59,7 @@
       </p>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- Dev 1: contact page  ------------------------------->
       <section class="get-in-touch get-in-touch--contact">
         <div class="contact-banner-info">
@@ -70,7 +71,7 @@
         </div>
 
         <h1 class="contact-banner-title">
-          <div class="get-in">
+          <span class="get-in">
             <span>Get</span>
             <span class="in-word">
               In
@@ -83,10 +84,10 @@
             </span>
             <img
               class="contact-banner-image"
-              src="images/suite-living-room-leather-armchair.jpg"
-              alt="Hotel room interior"
+              src="images/suite-living-room-leather-armchair.webp"
+              alt="Suite living room with a leather armchair and tall shelving"
             />
-          </div>
+          </span>
           <span class="text-touch">Touch</span>
         </h1>
 
@@ -100,14 +101,14 @@
         <p class="find-room-heading">Find a room</p>
         <form class="room-search" action="#" method="get">
           <label>
-            <span>Check in</span>
+            <span>Check-in</span>
             <input type="date" name="check-in" />
           </label>
           <label>
-            <span>Check out</span>
+            <span>Check-out</span>
             <input type="date" name="check-out" />
           </label>
-          <button class="book-room-btn" type="submit">Book room</button>
+          <button class="book-room-btn" type="submit">Book Room</button>
         </form>
       </section>
 
@@ -170,7 +171,7 @@
             ></textarea>
 
             <button type="submit">
-              <span>Send Enquiry</span>
+              <span>Send Inquiry</span>
               <span aria-hidden="true">&rarr;</span>
             </button>
           </form>
@@ -181,18 +182,18 @@
         <div class="contact-faq-layout">
           <img
             class="contact-faq-image"
-            src="images/hotel-lobby-lounge-vertical.jpg"
+            src="images/hotel-lobby-lounge-vertical.webp"
             alt="Seating area in the hotel lounge"
           />
 
           <div class="contact-faq-content">
-            <h2 class="contact-faq-title" id="contact-faq-title">FAQ</h2>
+            <h2 class="contact-faq-title" id="contact-faq-title"><abbr title="Frequently Asked Questions">FAQ</abbr></h2>
 
             <div class="contact-faq-list">
               <details class="contact-faq-item" name="contact-faq" open>
                 <summary>
                   <span>Do you offer airport shuttle services?</span>
-                  <span class="contact-faq-icon" aria-hidden="true"></span>
+                  <img class="contact-faq-icon" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
                 </summary>
                 <div class="contact-faq-answer">
                   <p>
@@ -205,7 +206,7 @@
               <details class="contact-faq-item" name="contact-faq">
                 <summary>
                   <span>Is on-site valet parking available for guests?</span>
-                  <span class="contact-faq-icon" aria-hidden="true"></span>
+                  <img class="contact-faq-icon" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
                 </summary>
                 <div class="contact-faq-answer">
                   <p>
@@ -218,7 +219,7 @@
               <details class="contact-faq-item" name="contact-faq">
                 <summary>
                   <span>What is your cancellation and refund policy?</span>
-                  <span class="contact-faq-icon" aria-hidden="true"></span>
+                  <img class="contact-faq-icon" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
                 </summary>
                 <div class="contact-faq-answer">
                   <p>
@@ -231,7 +232,7 @@
               <details class="contact-faq-item" name="contact-faq">
                 <summary>
                   <span>Can I book the Conference Hall for private events?</span>
-                  <span class="contact-faq-icon" aria-hidden="true"></span>
+                  <img class="contact-faq-icon" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
                 </summary>
                 <div class="contact-faq-answer">
                   <p>
@@ -252,11 +253,11 @@
           <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
           <div class="footer-textbox">
             <p>
-              The five-star hotel in a beautiful European city with a modern
-              restaurant, conference hall, and art-bar.
+              The five-star hotel in a beautiful BC city with a modern
+              restaurant, conference hall, and art bar.
             </p>
             <p class="copyright-text">
-              &copy;2026 All rights reserved. BankHotel
+              &copy; 2026 BankHotel. All rights reserved.
             </p>
           </div>
         </section>
@@ -296,7 +297,7 @@
         </section>
       </div>
 
-      <p class="copyright">&copy;2026 All rights reserved. BankHotel</p>
+      <p class="copyright">&copy; 2026 BankHotel. All rights reserved.</p>
     </footer>
   </body>
 </html>
