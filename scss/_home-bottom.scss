@@ -78,7 +78,7 @@
     object-fit: cover;
   }
 
-  .barlady {
+  .barlady-frame {
     display: none;
   }
 
@@ -139,16 +139,22 @@
       margin: 0;
     }
 
-    .barlady {
+    // wrapper takes the grid spot so the circle can sit on the photo's corner
+    .barlady-frame {
       display: block;
       grid-area: barlady;
       align-self: start;
+      justify-self: end;
+      position: relative;
       width: 100%;
       max-width: 13rem;
+    }
+
+    .barlady {
+      display: block;
+      width: 100%;
       aspect-ratio: 3 / 2;
       object-fit: cover;
-      justify-self: end;
-      position:relative;
     }
 
     .flower {
@@ -166,15 +172,21 @@
   }
 }
 
-.barlady .circleTextCld {
-  @include circle-badge(7.375rem, 1.875rem);
-      text-transform: uppercase;
+// circle text on the bartender photo (text only, no star)
+.barlady-frame .circlediv {
+  @include circle-badge(7.375rem, 1.875rem, $primary, $fs-base, 0.69em); //nice
   position: absolute;
   top: -3.75rem;
   left: -3.75rem;
   z-index: 2;
-  letter-spacing: .69em;
-  //nice
+
+  .circleTextCld {
+    transform: none; // ignore the unscoped .circlediv rotation in _facilities.scss
+  }
+
+  .circleTextCld textPath {
+    font-family: $body-font; // same font as before so the spacing doesn't change
+  }
 }
 
 .facility {
