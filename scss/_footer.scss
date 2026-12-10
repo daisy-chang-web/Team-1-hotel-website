@@ -41,6 +41,7 @@
   min-height: 51.625rem;
   overflow: hidden;
   padding: 3.25rem $padding 3.75rem;
+  @include section-inline;
   background-color: var(--contact-bg);
   color: var(--contact-text);
 }
@@ -62,9 +63,7 @@
   text-decoration: underline;
   text-underline-offset: 0.15em;
 
-  &:hover,
-  &:focus-visible,
-  &:active {
+  #{$link-hover-selector} {
     border-bottom: 0;
     color: var(--contact-text);
   }
@@ -90,7 +89,7 @@
   margin-top: 5rem;
   color: var(--contact-text);
   font-family: $heading;
-  font-size: clamp(4.5rem, 18vw, 6.5rem);
+  font-size: $fs-mega;
   font-weight: 400;
   line-height: 0.75;
   letter-spacing: -0.06em;
@@ -175,7 +174,7 @@
     border: 0;
     background: $secondary;
     border-radius: 50%;
-    color: black;
+    color: $text;
     font-size: $fs-sm;
     text-transform: uppercase;
     cursor: pointer;
@@ -191,12 +190,13 @@
   .get-in-touch {
     min-height: 42rem;
     padding: 4.5rem $padding 10rem;
+    @include section-inline;
   }
 
   .contact-banner-info {
     top: 4.5rem;
-    left: $padding;
-    right: $padding;
+    left: inline-pad();
+    right: inline-pad();
     @include flex(row, flex-start, flex-start, nowrap, 0);
   }
 
@@ -223,7 +223,7 @@
     padding-left: $padding;
     width: 100%;
     margin-bottom: 5rem;
-    font-size: clamp(9rem, 17vw, 21rem);
+    font-size: $fs-mega;
     line-height: 0.82;
     z-index: 3;
     gap: 3rem;
@@ -419,12 +419,13 @@
   background-color: var(--footer-bg);
   color: var(--footer-text);
   padding: 6.5rem $padding 2.5rem;
+  @include section-inline;
 
   &::before {
     position: absolute;
     top: 0;
-    right: $padding;
-    left: $padding;
+    right: inline-pad();
+    left: inline-pad();
     border-top: 1px solid var(--footer-text);
     content: "";
   }
@@ -443,7 +444,7 @@
 
 @include mq-tab {
   .footer {
-    padding-inline: $padding;
+    @include section-inline;
     padding-bottom: 4.5rem;
   }
 

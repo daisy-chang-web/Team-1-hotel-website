@@ -15,6 +15,15 @@
   .chairdo {
     margin-left: 1rem;
     margin-right: 1rem;
+
+    @include mq-tab {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @include mq-tab {
+    @include section-inline;
   }
 
   img {
@@ -87,7 +96,7 @@
   position: relative;
   font-size: $fs-sm;
   font-family: $body-font;
-  color: $fadedlight;
+  color: $light;
 
   @include mq-tab {
     margin-right: 5rem;
@@ -140,7 +149,7 @@
   }
 
   p {
-    color: $fadedlight;
+    color: $light;
     text-transform: none;
   }
 }

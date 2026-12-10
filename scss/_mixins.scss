@@ -22,23 +22,13 @@
   }
 }
 
-@mixin mq-laptop {
-  @media (min-width: $laptop) {
-    @content;
-  }
-}
 
-@mixin mq-desktop {
-  @media (min-width: $desktop) {
-    @content;
-  }
-}
 
 @mixin Circletext ($size: 25%){
   width: $size;
     font-size: $fs-sm;
     font-family: $circletext;
-    fill: $fadedlight;
+    fill: $light;
     position: absolute;
     text-transform: uppercase;
     letter-spacing:.25rem;
@@ -67,7 +57,7 @@
 
 // Circular text badge with a centred star (.circlediv)
 // Position it (absolute, margins, rotation) wherever you include it
-@mixin circle-badge($size: 96px, $star-size: 44px, $text-color: rgba($light, 0.65), $text-size: 16px, $spacing: 0.22em) {
+@mixin circle-badge($size: 96px, $star-size: 44px, $text-color: rgba($light, 0.65), $text-size: $fs-base, $spacing: 0.22em) {
   position: relative;
   width: $size;
   height: $size;
@@ -99,4 +89,14 @@
     height: $star-size;
     object-fit: contain;
   }
+}
+
+// Side padding that also caps content at $max-width and centres it,
+// while the section's background still runs full width (matches %container)
+@function inline-pad($pad: $padding) {
+  @return max(#{$pad}, calc((100% - #{$max-width}) / 2 + #{$pad}));
+}
+
+@mixin section-inline($pad: $padding) {
+  padding-inline: inline-pad($pad);
 }

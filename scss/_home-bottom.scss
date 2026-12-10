@@ -14,6 +14,7 @@
     'list list';
   gap: 1.5rem 1rem;
   padding-top: 1.5rem;
+  @include section-inline;
   background-color: $light;
   color: $text;
 
@@ -37,7 +38,7 @@
   .heading {
     grid-area: heading;
     align-self: start;
-    margin: 0 $padding;
+    margin: 0;
     font-family: $heading;
     font-size: $fs-3xl;
     font-weight: 400;
@@ -103,7 +104,6 @@
 
   .facility-list {
     grid-area: list;
-    padding-inline: $padding;
     color: $text;
   }
 
@@ -116,6 +116,7 @@
       'list list list list list list list list list list list list';
     gap: 1.5rem 1rem;
     padding: 3rem $padding 0;
+    @include section-inline;
 
     .facilityzone h4 {
       justify-self: start;
@@ -127,7 +128,7 @@
     .heading {
       align-self: start;
       margin: 0;
-      font-size: 6rem;
+      font-size: $fs-2xl;
     }
 
     .food {
@@ -160,7 +161,7 @@
       justify-self: start;
       width: min(100%, 12rem);
       margin: 0;
-      font-size: 0.75rem;
+      font-size: $fs-xs;
     }
   }
 }
@@ -272,8 +273,9 @@
 
       .facility__summary {
         grid-template-columns: 31% 1fr auto;
-        grid-template-rows: auto auto 1fr;
+        grid-template-rows: 1fr auto auto 9rem;
         grid-template-areas:
+          'img .     arrow'
           'img num   arrow'
           'img title arrow'
           'img .     arrow';
@@ -287,21 +289,6 @@
     }
 
     &__desc {
-      margin-left: 38%;
-    }
-  }
-
-  @include mq-laptop {
-    &[open] .facility__summary {
-      grid-template-rows: 1fr auto auto 9rem;
-      grid-template-areas:
-        'img .     arrow'
-        'img num   arrow'
-        'img title arrow'
-        'img .     arrow';
-    }
-
-    &__desc {
       position: absolute;
       left: 38%;
       bottom: 2rem;
@@ -310,6 +297,7 @@
       padding-bottom: 0;
     }
   }
+
 }
 
 .apartments {
@@ -318,6 +306,7 @@
   overflow: hidden;
   min-height: 45rem;
   padding: 3rem $padding;
+  @include section-inline;
   color: $light;
   text-shadow: $text-shadow-dark;
 
@@ -371,6 +360,7 @@
   background-color: $primary;
   color: $light;
   padding: 4rem $padding 0;
+  @include section-inline;
   overflow: hidden;
 
   &__intro {
@@ -385,7 +375,7 @@
     left: 0;
     margin: 0;
     font-family: $heading;
-    font-size: 0.75rem;
+    font-size: $fs-xs;
     text-transform: uppercase;
     text-align: left;
   }
@@ -575,7 +565,7 @@ clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70
   font-size: $fs-2xl;
   line-height: 1.1;
   white-space: nowrap;
-  color: rgba($fadedlight, 0.25);
+  color: rgba($light, 0.25);
 
   &__line {
     margin: 0;

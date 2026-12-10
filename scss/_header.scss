@@ -9,6 +9,7 @@ header {
   top: 0;
   z-index: 1000;
   padding: 40px $padding 20px;
+  @include section-inline;
 
   .site-logo {
     font-family: $heading;
@@ -182,7 +183,7 @@ nav {
     font-size: $fs-base;
 
     .mobile-phone-number {
-      font-size: 20px;
+      font-size: $fs-md;
     }
 
     address {
@@ -227,6 +228,7 @@ body.show {
 @include mq-tab {
   header {
     padding: 30px $padding 10px;
+    @include section-inline;
 
     div {
       display: none;

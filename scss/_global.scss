@@ -26,9 +26,7 @@ a {
     opacity 0.2s ease;
     
 
-  &:hover,
-  &:focus-visible,
-  &:active {
+  #{$link-hover-selector} {
     color: $secondary;
     border-bottom: 2px solid $secondary;
   }
@@ -48,11 +46,11 @@ a {
     border-bottom: 2px solid transparent;
   }
 
-  a:hover,
-  a:focus-visible,
-  a:active {
-    color: $secondary;
-    border-bottom: 2px solid $secondary;
+  a {
+    #{$link-hover-selector} {
+      color: $secondary;
+      border-bottom: 2px solid $secondary;
+    }
   }
 }
 
