@@ -305,6 +305,7 @@
   min-height: 45rem;
   padding: 3rem $padding;
   color: $secondary;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 1);
 
   &__bg {
     position: absolute;
@@ -314,6 +315,7 @@
     object-fit: cover;
     object-position: 30% bottom;
     z-index: -2;
+    opacity: 0.5;
   }
 
   &__wave {
@@ -385,6 +387,15 @@
       display: block;
       width: 100%;
     }
+  }
+
+  .circlediv {
+    @include circle-badge(96px, 44px);
+    margin: 0 auto 1.5rem;
+  }
+
+  .circlediv  .circleTextCld {
+    transform: rotate(-15deg);
   }
 
   &__title {

@@ -10,16 +10,16 @@
   background-color: $primary;
   color: $light;
   font-family: $body-font;
-@include mq-tab{
-  padding: 1.75rem 0 2.5rem;
-}
+  @include mq-tab {
+    padding: 1.75rem 0 2.5rem;
+  }
   .container {
     @extend %container;
     width: 100%;
     box-sizing: border-box;
   }
 
-     &-top {
+  &-top {
     width: 100%;
     @include flex(column, center, center, nowrap, 0);
     text-align: center;
@@ -53,7 +53,7 @@
     margin: 0;
 
     @include mq-tab {
-      font-size: clamp(6rem, 11.8vw, 13.5rem);
+      font-size: clamp(6rem, 10vw, 13.5rem);
       white-space: nowrap;
     }
 
@@ -61,7 +61,6 @@
       color: $secondary;
     }
   }
-
 
   &-subtitle {
     font-size: 0.65rem;
@@ -101,10 +100,14 @@
         width: fit-content;
 
         &::before {
-          content: "✺";
-          color: $secondary;
-          font-size: 1.35rem;
-          line-height: 1;
+          content: '';
+          background: url('../images/decor-starburst-eight-point.svg') no-repeat
+            center / contain;
+          display: inline-block;
+          height: 40px;
+          max-width: 40px;
+          aspect-ratio: 1;
+          flex-shrink: 0;
         }
       }
     }
@@ -149,9 +152,7 @@
     }
   }
 
-
-
-    &-media-wrapper {
+  &-media-wrapper {
     width: 100%;
     position: relative;
     margin-bottom: 1rem;
@@ -187,8 +188,8 @@
       right: 0;
       width: min(820px, 60%);
       min-height: 96px;
-      background-color: rgba($secondary, 0.88);
-      backdrop-filter: blur(8px);
+      background-color: $secondary;
+      color: $text;
     }
 
     .booking-field {
@@ -197,18 +198,18 @@
       padding: 1.5rem 1.75rem;
       border-right: 1px solid rgba($light, 0.28);
       font-size: 0.75rem;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: $light;
+      color: $text;
       cursor: pointer;
 
       &::after {
-        content: "";
+        content: '';
         width: 8px;
         height: 8px;
-        border-right: 1.5px solid $light;
-        border-bottom: 1.5px solid $light;
+        border-right: 1.5px solid $text;
+        border-bottom: 1.5px solid $text;
         transform: rotate(45deg);
         flex-shrink: 0;
         pointer-events: none;
@@ -249,7 +250,6 @@
       }
     }
   }
-
 
   &-footer {
     display: none;
@@ -311,18 +311,15 @@
   color: $light;
   font-family: $body-font;
 
-
-  
   @include mq-tab {
-    border-top: 1px solid rgba($light, 0.1);
     padding: 5.5rem 0;
   }
-  
-.about-eyebrow{
-  @include mq-tab{
-    display: none;
+
+  .about-eyebrow {
+    @include mq-tab {
+      display: none;
+    }
   }
-}
   .container {
     @extend %container;
     width: 100%;
@@ -371,7 +368,7 @@
     }
   }
 
-        &-img-main-wrap {
+  &-img-main-wrap {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
@@ -390,18 +387,17 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transform: scale(1.65); 
+      transform: scale(1.65);
       transform-origin: 82% 76%;
 
       @include mq-tab {
-        transform: scale(2); 
+        transform: scale(2);
         transform-origin: 0% 80%;
       }
     }
   }
 
-
-    &-center-col {
+  &-center-col {
     display: contents;
 
     @include mq-tab {
@@ -414,16 +410,15 @@
       order: 2;
       padding-bottom: 2.5rem;
 
-
       &::before {
-        content: "";
+        content: '';
         position: absolute;
         top: 52%;
-        left: 38%;
+        left: 0%;
         transform: translate(-50%, -50%);
-        width: 145%;
+        width: 300%;
         aspect-ratio: 1.618 / 1;
-        background-image: url("../images/golden-spiral.svg");
+        background-image: url('../images/golden-spiral.svg');
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
@@ -448,47 +443,23 @@
 
     // Styles the circular text + flower burst container
     .circlediv {
+      @include circle-badge(96px, 44px);
       position: absolute;
       top: 0.25rem;
       right: 0;
-      width: 96px;
-      height: 96px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
 
       @include mq-tab {
         display: none;
       }
 
       .circleTextCld {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
         transform: rotate(20deg);
-
-        textPath {
-          position: static;
-          fill: rgba($light, 0.65);
-          font-family: $body-font;
-          font-size: 16px;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-        }
-      }
-
-      img.about-star {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        right: auto;
-        transform: translate(-50%, -50%);
-        width: 44px;
-        height: 44px;
-        object-fit: contain;
       }
     }
+  }
+
+  .about-small-media .circleTextCld {
+    transform: rotate(-180deg);
   }
 
   &-subhead {
@@ -506,14 +477,13 @@
     }
   }
 
-
   &-text {
     font-size: $fs-sm;
     color: $secondary;
     line-height: 1.65;
   }
 
-   &-side-desktop {
+  &-side-desktop {
     display: none;
 
     @include mq-tab {
@@ -530,41 +500,12 @@
     }
 
     .circlediv--desktop {
+      @include circle-badge(118px, 30px, rgba($light, 0.7), $fs-sm, 0.24em);
       position: absolute;
       top: -80px;
       left: -80px;
-      width: 118px;
-      height: 118px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 2;
       transform: rotate(-10deg);
-      pointer-events: none;
-
-      .circleTextCld {
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-
-        textPath {
-          fill: rgba($light, 0.7);
-          font-family: $body-font;
-          font-size: $fs-sm;
-          letter-spacing: 0.24em;
-          text-transform: uppercase;
-        }
-      }
-
-      img.about-star {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 30px;
-        height: 30px;
-        object-fit: contain;
-      }
     }
 
     .about-img-small-wrap {
@@ -580,7 +521,6 @@
       transform: scale(3.8);
       transform-origin: 92% 96%;
     }
-
 
     .about-circle-link {
       @include flex(column, center, center, nowrap, 1.25rem);
@@ -626,8 +566,6 @@
   }
 }
 
-
-
 /* ================= ROOMS SECTION ================= */
 .rooms {
   width: 100%;
@@ -636,7 +574,7 @@
   font-family: $body-font;
   padding: 4rem 0 4.5rem;
 
-    @include mq-tab {
+  @include mq-tab {
     padding: 6rem 0;
   }
 
@@ -695,7 +633,7 @@
     color: rgba($text, 0.65);
     max-width: 380px;
     line-height: 1.45;
-     @include mq-tab {
+    @include mq-tab {
       max-width: 270px;
       padding-top: 0;
     }
@@ -713,7 +651,7 @@
     }
   }
 
-.room-thumb-desktop {
+  .room-thumb-desktop {
     display: none;
 
     @include mq-tab {
@@ -748,10 +686,11 @@
     }
 
     .room-main-img {
-        display: block;
+      display: block;
       height: 390px;
       width: 100%;
       object-fit: cover;
+      object-position: left top;
 
       @include mq-tab {
         height: 620px;
@@ -759,19 +698,19 @@
     }
   }
 
- .gold-circle-btn {
-      bottom: 1.25rem;
-      right: 1.25rem;
+  .gold-circle-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
 
-      @include mq-tab {
-        width: 144px;
-        height: 144px;
-        font-size: 0.92rem;
-        bottom: 2.25rem;
-        right: 2.25rem;
-      }
+    @include mq-tab {
+      width: 144px;
+      height: 144px;
+      font-size: 0.92rem;
+      bottom: 2.25rem;
+      right: 2.25rem;
     }
-    // On mobile, display: contents flattens children into .room-showcase so order works
+  }
+  // On mobile, display: contents flattens children into .room-showcase so order works
   .room-details-mobile {
     display: contents;
 
@@ -782,7 +721,7 @@
     }
   }
 
-    .since-badge-desktop {
+  .since-badge-desktop {
     display: none;
 
     @include mq-tab {
@@ -795,9 +734,14 @@
       font-size: $fs-sm;
 
       &::before {
-        content: "✦";
-        color: $secondary;
-        font-size: 1.15rem;
+        content: '';
+        background: url('../images/decor-starburst-eight-point.svg') no-repeat
+          center / contain;
+        display: inline-block;
+        height: 40px;
+        max-width: 40px;
+        aspect-ratio: 1;
+        flex-shrink: 0;
       }
     }
   }
@@ -823,7 +767,7 @@
     }
   }
 
-   .room-copy-group {
+  .room-copy-group {
     order: 3;
 
     @include mq-tab {
@@ -831,7 +775,7 @@
     }
   }
 
-    .room-name {
+  .room-name {
     font-family: $heading;
     font-size: $fs-lg;
     font-weight: 400;
@@ -839,7 +783,7 @@
     margin-bottom: 1.5rem;
   }
 
-    .room-bottom-split {
+  .room-bottom-split {
     display: grid;
     grid-template-columns: 76px 1fr;
     gap: 1.35rem;
@@ -876,8 +820,14 @@
       margin-bottom: 1.5rem;
 
       &::before {
-        content: "✦";
-        color: $secondary;
+        content: '';
+        background: url('../images/decor-starburst-eight-point.svg') no-repeat
+          center / contain;
+        display: inline-block;
+        height: 30px;
+        max-width: 30px;
+        aspect-ratio: 1;
+        flex-shrink: 0;
       }
     }
   }
@@ -918,31 +868,30 @@
     cursor: pointer;
     transition: border-color 0.2s ease, transform 0.2s ease;
 
-.room-next-icon {
+    .room-next-icon {
       display: block;
       width: 18px;
       height: 18px;
       object-fit: contain;
       transition: transform 0.2s ease;
     }
-    
-    @include mq-tab{
-           width: 100px;
-    height: 100px;
+
+    @include mq-tab {
+      width: 100px;
+      height: 100px;
     }
 
-#{$link-hover-selector} {
-border-color: $text;
-transform: translateX(3px);
-}
-}
-.room-desc {
-font-size: $fs-sm;
-color: rgba($text, 0.75);
-line-height: 1.6;
- @include mq-tab {
+    #{$link-hover-selector} {
+      border-color: $text;
+      transform: translateX(3px);
+    }
+  }
+  .room-desc {
+    font-size: $fs-sm;
+    color: rgba($text, 0.75);
+    line-height: 1.6;
+    @include mq-tab {
       max-width: 32ch;
     }
+  }
 }
-}
-
