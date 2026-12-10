@@ -20,7 +20,7 @@
     z-index: -1;
     background:
       linear-gradient(rgba($black, 0.12), rgba($black, 0.35)),
-      url("../images/superior-bedroom-wood-wall.jpg") center / cover no-repeat;
+      url("../images/superior-bedroom-wood-wall.webp") center / cover no-repeat;
     transform: scaleX(-1);
   }
 
@@ -64,7 +64,6 @@
     z-index: 1;
     max-width: 10rem;
     height: clamp(6rem, 12vw, 9rem);
-    text-wrap: nowrap;
     border-radius: 50%;
     padding: $padding;
     border: none;
@@ -74,6 +73,7 @@
     font-size: $fs-md;
 
     @include mq-tab {
+      text-wrap: nowrap;
       border-radius: 0;
       clip-path: polygon(
         50% 0%,
@@ -177,7 +177,7 @@ section.room-about {
 
 
   @include mq-tab {
-    grid-template-columns: 1.4fr 0.6fr;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
     gap: 2rem;
     padding: 5.25rem 0 0;
     @include section-inline($padding-wide);
@@ -262,7 +262,7 @@ section.room-about img {
   font-size: $fs-sm;
 
   @include mq-tab {
-    width: 20rem;
+    max-width: 20rem;
     margin-top: 5.5rem;
   }
 }
@@ -293,7 +293,7 @@ section.room-about img {
 .room-design {
   background-color: $light;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   color: $primary;
   gap: 5rem;
   padding-top: 7.5rem;
@@ -315,6 +315,7 @@ section.room-about img {
   flex-direction: column;
   position: relative;
   width: fit-content;
+  max-width: 100%;
   
 }
 
@@ -407,11 +408,11 @@ div.room-design-path span {
 
 .mirror-under-text{
   padding: 0 0.85rem;
-  width: 27rem;
+  max-width: 27rem;
 
   @include mq-tab {
     padding: 0;
-    width:20rem;
+    max-width: 20rem;
   }
 }
 

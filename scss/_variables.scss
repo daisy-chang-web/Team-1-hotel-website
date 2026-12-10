@@ -28,8 +28,8 @@ $fs-lg: clamp(1.625rem, 2.5vw, 2.25rem);      //phone 26px - desktop 36px (butto
 $fs-xl: clamp(1.625rem, 3.5vw, 3.125rem);     //phone 26px - desktop 50px (heading)
 $fs-2xl: clamp(2rem, 5.5vw, 5rem);            //phone 32px - desktop 80px (heading)
 $fs-3xl: clamp(2.5rem, 10.3vw, 9.375rem);     //phone 50px - desktop 150px (heading)
-$fs-xs: 0.75rem;                              //12px (small labels)
-$fs-caption: 0.9rem;                          //~14px (captions, small text)
+$fs-xs: 1rem;                                 //16px (small labels - rubric minimum)
+$fs-caption: 1rem;                            //16px (captions - rubric minimum)
 $fs-display: clamp(6rem, 10vw, 13.5rem);      //phone 96px - desktop 216px (hero title)
 $fs-mega: clamp(4.5rem, 18vw, 21rem);         //phone 72px - desktop 336px (giant footer text)
 
