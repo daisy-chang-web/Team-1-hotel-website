@@ -3,12 +3,13 @@
     <head>
          <meta charset="UTF-8" />
          <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Hotel Home Page</title>
+    <title>BankHotel | Home</title>
           <link rel="stylesheet" href="styles/styles.css" />
          <script src="scripts/script.js" defer></script>
     </head>
 
   <body>
+    <a class="screen-reader-text" href="#main">Skip to content</a>
     <header id="header" class="theme-dark">
       <p class="site-logo"><a href="index.html">BankHotel</a></p>
       <div>
@@ -40,7 +41,7 @@
           <li><a href="rooms.html">Rooms</a></li>
           <li><a href="facilities.html">Restaurant</a></li>
           <li><a href="index.html#conference-hall">Conference Hall</a></li>
-          <li><a href="contact.html">Contacts</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
         <div class="mobile-menu-footer">
           <a class="mobile-phone-number" href="tel:+12345678910"
@@ -59,7 +60,7 @@
       </p>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- Dev 2 : top of home page  ------------------------------->
 <!-- ================= HOME SECTION ================= -->
 <section class="home">
@@ -76,7 +77,7 @@
       <div class="home-meta-desktop">
         <div class="since-badge">Since 1973</div>
         <p class="home-desc">
-          The luxurious hotel in the most beautiful European city with an exclusive restaurant, conference-hall, and art-bar.
+          The luxurious hotel in the most beautiful BC city with an exclusive restaurant, conference hall, and art bar.
         </p>
       </div>
 
@@ -99,12 +100,12 @@
 
       <form class="booking-bar" action="#rooms">
         <label class="booking-field">
-          <span>Check in</span>
-          <input type="date" name="checkin" aria-label="Check in date" />
+          <span>Check-in</span>
+          <input type="date" name="checkin" aria-label="Check-in date" />
         </label>
         <label class="booking-field">
-          <span>Check out</span>
-          <input type="date" name="checkout" aria-label="Check out date" />
+          <span>Check-out</span>
+          <input type="date" name="checkout" aria-label="Check-out date" />
         </label>
         <button class="booking-submit" type="submit">Book Room</button>
       </form>
@@ -185,7 +186,7 @@
   </div>
 
   <div class="about-img-small-wrap">
-    <img class="about-img-small" src="images/hotel-lobby-lounge-vertical.jpg" alt="Interior table detail" />
+    <img class="about-img-small" src="images/hotel-lobby-lounge-vertical.jpg" alt="Round wooden side table with a white vase beside a lounge chair" />
   </div>
 </div>
 
@@ -218,7 +219,7 @@
         <div class="rooms-header">
           <h2 class="rooms-title">Rooms <br />&amp; Apartments</h2>
           <p class="rooms-note">
-            All room decoration was made with ecological certified and safe materials.
+            All room decoration was made with ecologically certified and safe materials.
           </p>
         </div>
 <!-- Rooms 3-Column Showcase -->
@@ -247,7 +248,7 @@
           <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
         </button>
         <p class="room-desc">
-          The Superior twin is perfect for those who plan to stay long. The spacious and bright room is equipped with deluxe Italian furniture and has a beautiful view to the historical part of the city. Stylish interior design and comfortable beds will make your stay cozy and pleasant.
+          The Superior Twin is perfect for those who plan to stay long. The spacious and bright room is equipped with deluxe Italian furniture and has a beautiful view to the historical part of the city. Stylish interior design and comfortable beds will make your stay cozy and pleasant.
         </p>
       </div>
     </div>
@@ -294,7 +295,7 @@
 
         <div class="facilities-copy">
           <p>
-            Bank Hotel offers you a inside range of additional services and facilities. Visit out restaurant to try exclusive meals, book a conference hall to organize a business meeting, or relax in the art-bar.
+            Bank Hotel offers you a wide range of additional services and facilities. Visit our restaurant to try exclusive meals, book a conference hall to organize a business meeting, or relax in the art bar.
           </p>
         </div>
 
@@ -307,7 +308,7 @@
               <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
             </summary>
             <p class="facility__desc">
-              The hotel's exclusive infrastructure is complemented by the unique atmosphere of the Safe Restaurant. Author's menu, extensive wine card, and live music will set you for the correct mood.
+              The hotel's exclusive infrastructure is complemented by the unique atmosphere of the Ice Restaurant. A signature menu, an extensive wine list, and live music set the perfect mood.
             </p>
           </details>
 
@@ -341,7 +342,7 @@
         <img class="apartments__bg" src="images/poojan-thanekar-XWRW66qiRp8-unsplash.jpg" alt="" aria-hidden="true">
         <img class="apartments__wave" src="images/simple-wave.svg" alt="" aria-hidden="true">
         <h2 class="apartments__title">Best <br>Apartments</h2>
-        <p class="apartments__text">All room decoration was made with ecological certified and safe materials.</p>
+        <p class="apartments__text">All room decoration was made with ecologically certified and safe materials.</p>
       </section>
 
       <section class="gallery">
@@ -412,7 +413,7 @@
             <img
               class="contact-banner-image"
               src="images/suite-living-room-leather-armchair.jpg"
-              alt="Hotel room interior"
+              alt="Suite living room with a leather armchair and tall shelving"
             />
           </div>
           <span class="text-touch">Touch</span>
@@ -428,14 +429,14 @@
         <p class="find-room-heading">Find a room</p>
         <form class="room-search" action="#" method="get">
           <label>
-            <span>Check in</span>
+            <span>Check-in</span>
             <input type="date" name="check-in" />
           </label>
           <label>
-            <span>Check out</span>
+            <span>Check-out</span>
             <input type="date" name="check-out" />
           </label>
-          <button class="book-room-btn" type="submit">Book room</button>
+          <button class="book-room-btn" type="submit">Book Room</button>
         </form>
       </section>
     </main>
@@ -446,11 +447,11 @@
           <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
           <div class="footer-textbox">
             <p>
-              The five-star hotel in a beautiful European city with a modern
-              restaurant, conference hall, and art-bar.
+              The five-star hotel in a beautiful BC city with a modern
+              restaurant, conference hall, and art bar.
             </p>
             <p class="copyright-text">
-              &copy;2026 All rights reserved. BankHotel
+              &copy; 2026 BankHotel. All rights reserved.
             </p>
           </div>
         </section>
@@ -490,7 +491,7 @@
         </section>
       </div>
 
-      <p class="copyright">&copy;2026 All rights reserved. BankHotel</p>
+      <p class="copyright">&copy; 2026 BankHotel. All rights reserved.</p>
     </footer>
   </body>
 </html>

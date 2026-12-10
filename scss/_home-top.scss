@@ -290,7 +290,7 @@
   font-size: $fs-xs;
   font-weight: 700;
   letter-spacing: 0.04em;
-  box-shadow: $box-shadow-soft;
+  box-shadow: 0 10px 24px rgba($black, 0.22);
   transition: transform 0.2s ease;
 
   #{$link-hover-selector} {

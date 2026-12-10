@@ -19,7 +19,7 @@
     inset: 0;
     z-index: -1;
     background:
-      $overlay-dark,
+      linear-gradient(rgba($black, 0.12), rgba($black, 0.35)),
       url("../images/superior-bedroom-wood-wall.jpg") center / cover no-repeat;
     transform: scaleX(-1);
   }

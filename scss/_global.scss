@@ -1,3 +1,5 @@
+//tobi's claude use link https://claude.ai/share/54fe6398-64ab-453f-b0f2-3c50c446c6e5
+
 @use "variables" as *;
 @use "mixins" as *;
 @use "placeholders" as *;
@@ -80,4 +82,27 @@ a {
 // Hidden visually but still read by screen readers
 .visually-hidden {
   @extend %visually-hidden;
+}
+
+// Skip link: hidden until it gets keyboard focus (base hiding styles live in _normalize.scss)
+.screen-reader-text:focus {
+  top: $padding;
+  left: $padding;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 2px solid $light;
+  outline-offset: 2px;
+  background-color: $secondary;
+  color: $text;
+  font-family: $body-font;
+  font-size: $fs-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+// the skip link moves focus to <main>; no outline needed on the whole page area
+main:focus {
+  outline: none;
 }

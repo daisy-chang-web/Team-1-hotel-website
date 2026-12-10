@@ -9,11 +9,10 @@ $text: #1B3B36;
 $error: #B03E3E;
 $success: #2A5B46;
 $attention: #DC9B39;
+$black: #000;
 
 // Shadows
-$text-shadow-dark: 0 0 8px rgba(0, 0, 0, 1);   // dark glow for text over photos
-$box-shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.22);   // soft drop shadow for buttons
-$overlay-dark: linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.35));   // darkening overlay for banner photos
+$text-shadow-dark: 0 0 8px $black;   // dark glow for text over photos
 
 // Fonts
 @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&family=Roboto:wght@400;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap');
