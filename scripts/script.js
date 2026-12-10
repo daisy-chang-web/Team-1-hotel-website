@@ -1,6 +1,8 @@
 const body = document.body;
 const hamburger = document.getElementById('hamburger');
 const closeMenuButton = document.getElementById('close-menu');
+// Close mobile menu when any link containing a hash (#) is clicked
+const anchorLinks = document.querySelectorAll('nav a[href*="#"]');
 const dateInputs = document.querySelectorAll('.room-search input[type="date"]');
 
 const clearDateInput = (dateInput) => {
@@ -106,6 +108,15 @@ function closeMenu(){
         hamburger.setAttribute('aria-label', 'Open navigation');
     }
 }
+
+//Close mobile menu when any link containing a hash (#) is clicked
+anchorLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+        if (body.classList.contains('show')) {
+            closeMenu();
+        }
+    });
+});
 
 // Escape closes the mobile menu and returns focus to the hamburger
 document.addEventListener('keydown', (event) => {
