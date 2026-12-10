@@ -16,7 +16,7 @@
   padding-top: 1.5rem;
   @include section-inline;
   background-color: $light;
-  color: $text;
+  color: $primary;
 
   .facilityzone,
   .facilities-heading {
@@ -104,7 +104,7 @@
 
   .facility-list {
     grid-area: list;
-    color: $text;
+    color: $primary;
   }
 
   @include mq-tab {
@@ -178,7 +178,7 @@
 }
 
 .facility {
-  border-bottom: 1px solid rgba($text, 0.15);
+  border-bottom: 1px solid rgba($primary, 0.15);
 
   &__summary {
     display: grid;

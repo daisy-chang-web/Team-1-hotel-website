@@ -269,7 +269,7 @@ section.room-about img {
 
 .room-about-heading {
   font-weight: 400;
-  color: $attention;
+  color: $secondary;
   margin: 0 0 -0.95rem 0.85rem;
   font-size: $fs-2xl;
 
@@ -389,7 +389,7 @@ div.room-design-path {
   align-items: center;
   height: 4rem;
   width: 9.95rem;
-  border: 1px solid rgba($text, 0.33);
+  border: 1px solid rgba($primary, 0.33);
   font-size: $fs-md;
   color: $primary;
   border-radius: 6.125rem;
@@ -403,7 +403,7 @@ div.room-design-path {
 }
 
 div.room-design-path span {
-   color: $attention;
+   color: $secondary;
 }
 
 .mirror-under-text{

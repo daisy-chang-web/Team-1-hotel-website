@@ -58,14 +58,14 @@ a {
 
 .theme-light {
   background-color: $light;
-  color: $text;
+  color: $primary;
 
   h1,
   h2,
   h3,
   p,
   a {
-    color: $text;
+    color: $primary;
   }
 }
 
@@ -95,7 +95,7 @@ a {
   outline: 2px solid $light;
   outline-offset: 2px;
   background-color: $secondary;
-  color: $text;
+  color: $primary;
   font-family: $body-font;
   font-size: $fs-sm;
   text-transform: uppercase;

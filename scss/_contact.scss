@@ -74,7 +74,7 @@
     border-radius: 0.4rem;
     padding: 0.5rem 0.75rem;
     background-color: $light;
-    color: $text;
+    color: $primary;
     font-size: $fs-base;
   }
 
@@ -96,7 +96,7 @@
     gap: 0.5rem;
     border-radius: 0.4rem;
     background-color: $secondary;
-    color: $text;
+    color: $primary;
     font-size: $fs-md;
     text-transform: uppercase;
     cursor: pointer;
@@ -130,7 +130,7 @@
 .contact-faq {
   padding: 0;
   background-color: $light;
-  color: $text;
+  color: $primary;
 }
 
 .contact-faq-layout {
@@ -157,7 +157,7 @@
 
 .contact-faq-title {
   margin: 0 0 2rem;
-  color: $text;
+  color: $primary;
   font-size: $fs-2xl;
   font-weight: 400;
   text-align: center;
@@ -165,7 +165,7 @@
 
 
 .contact-faq-item {
-  border-bottom: 1px solid rgba($text, 0.14);
+  border-bottom: 1px solid rgba($primary, 0.14);
 
   summary {
     display: flex;
@@ -188,7 +188,7 @@
   }
 
   &[open] summary {
-    color: $text;
+    color: $primary;
   }
 }
 
@@ -209,7 +209,7 @@
   }
 
   .contact-faq-item[open] & {
-    background-color: $text;
+    background-color: $primary;
     color: $light;
 
     &::before {

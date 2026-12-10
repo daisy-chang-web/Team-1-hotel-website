@@ -7,11 +7,11 @@
   --contact-text: #{$light};
   --contact-form: #{$secondary};
   --contact-btn: #{$secondary};
-  --contact-btn-text: #{$text};
+  --contact-btn-text: #{$primary};
 
   &--light {
     --contact-bg: #{$light};
-    --contact-text: #{$text};
+    --contact-text: #{$primary};
     --contact-form: #{$light};
     --contact-btn: #{$primary};
     --contact-btn-text: #{$light};
@@ -19,7 +19,7 @@
 
   &--change {
     --contact-bg: #{$light};
-    --contact-text: #{$text};
+    --contact-text: #{$primary};
     --contact-form: #{$light};
     --contact-btn: #{$primary};
     --contact-btn-text: #{$light};
@@ -30,7 +30,7 @@
       --contact-text: #{$light};
       --contact-form: #{$secondary};
       --contact-btn: #{$secondary};
-      --contact-btn-text: #{$text};
+      --contact-btn-text: #{$primary};
     }
   }
 }
@@ -175,13 +175,13 @@
     border: 0;
     background: $secondary;
     border-radius: 50%;
-    color: $text;
+    color: $primary;
     font-size: $fs-sm;
     text-transform: uppercase;
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid $text;
+      outline: 2px solid $primary;
       outline-offset: -4px;
     }
   }
@@ -318,7 +318,7 @@
         left: 0;
         right: 0;
         z-index: 2;
-        color: $text;
+        color: $primary;
         font-size: $fs-md;
         text-transform: uppercase;
         text-align: center;
@@ -343,7 +343,7 @@
       border: 0;
       padding: 2.5rem 1.25rem 0rem;
       background: transparent;
-      color: $text;
+      color: $primary;
       font-size: $fs-md;
       text-transform: uppercase;
       text-align: center;
@@ -399,12 +399,12 @@
 
   &--light {
     --footer-bg: #{$light};
-    --footer-text: #{$text};
+    --footer-text: #{$primary};
   }
 
   &--change {
     --footer-bg: #{$light};
-    --footer-text: #{$text};
+    --footer-text: #{$primary};
   }
   @include mq-tab {
     &--change {
