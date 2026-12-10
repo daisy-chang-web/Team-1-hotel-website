@@ -303,13 +303,15 @@
 /* ================= ABOUT SECTION ================= */
 .about {
   position: relative;
-  overflow: hidden;
+overflow-x: clip;
   z-index: 1;
   width: 100%;
   padding: 3.5rem 0 4.5rem;
   background-color: $primary;
   color: $light;
   font-family: $body-font;
+
+   
 
   @include mq-tab {
     padding: 5.5rem 0;
@@ -401,6 +403,24 @@
   &-center-col {
     display: contents;
 
+         &::before {
+        content: '';
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        aspect-ratio: 1.618 / 1;
+        background-image: url('../images/golden-spiral.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        filter: grayscale(100%) brightness(350%);
+        opacity: 0.14;
+        pointer-events: none;
+        z-index: -1;
+        }
+
     @include mq-tab {
       position: relative;
       z-index: 1;
@@ -412,21 +432,11 @@
       padding-bottom: 2.5rem;
 
       &::before {
-        content: '';
-        position: absolute;
         top: 52%;
         left: 0%;
-        transform: translate(-50%, -50%);
         width: 300%;
-        aspect-ratio: 1.618 / 1;
-        background-image: url('../images/golden-spiral.svg');
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        filter: grayscale(100%) brightness(350%);
-        opacity: 0.14;
-        pointer-events: none;
-        z-index: -1;
+
+
       }
     }
   }
