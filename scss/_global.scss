@@ -1,5 +1,6 @@
 @use "variables" as *;
 @use "mixins" as *;
+@use "placeholders" as *;
 
 body {
   font-family: $body-font;
@@ -76,4 +77,9 @@ a {
   .mobile-disappear {
     display: block;
   }
+}
+
+// Hidden visually but still read by screen readers
+.visually-hidden {
+  @extend %visually-hidden;
 }

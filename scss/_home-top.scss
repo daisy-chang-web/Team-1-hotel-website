@@ -447,6 +447,7 @@
       position: absolute;
       top: 0.25rem;
       right: 0;
+      
 
       @include mq-tab {
         display: none;
@@ -458,9 +459,6 @@
     }
   }
 
-  .about-small-media .circleTextCld {
-    transform: rotate(-180deg);
-  }
 
   &-subhead {
     font-family: $heading;
