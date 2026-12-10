@@ -138,31 +138,17 @@ nav.nav {
   background: $primary;
 }
 
+// light logo + hamburger lines with a dark glow so they read over the banner photo
 .rooms-page #header span.top-line-room,
 .rooms-page #header span.bottom-line-room {
-  background-color: $primary;
-
-  @include mq-tab {
-    background-color: $light;
-  }
-}
-
-.rooms-page.show #header span.bottom-line-room,
-.rooms-page.show #header span.top-line-room {
   background-color: $light;
-}
-
-.rooms-page.show #header p.room-logo a {
-  color: $light;
+  box-shadow: $text-shadow-dark;
 }
 
 .rooms-page #header p.room-logo a {
-  color: $primary;
+  color: $light;
   font-weight: 600;
-
-  @include mq-tab {
-    color: $light;
-  }
+  text-shadow: $text-shadow-dark;
 }
 
 // Room About Section
@@ -417,7 +403,7 @@ div.room-design-path span {
 }
 
 .circlediv.logo-over-text {
-  @include circle-badge(96px, 44px, $primary);
+  @include circle-badge(6rem, 2.75rem, $primary);
   position: absolute;
   top: 55rem;
   right: 10rem;

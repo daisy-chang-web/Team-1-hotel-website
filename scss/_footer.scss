@@ -522,13 +522,13 @@ font-family: $body-font;
       border: 1px solid var(--footer-text);
       border-radius: 0;
       padding: 0 4.25rem 0 1.25rem;
-      background: var($light);
-      color: var($primary);
+      background: $light;
+      color: $primary;
       font-size: $fs-sm;
       text-transform: uppercase;
 
       &::placeholder {
-        color: var($primary);
+        color: $primary;
         opacity: 0.75;
       }
 
@@ -546,7 +546,7 @@ font-family: $body-font;
       height: 100%;
       border: 0;
       background: transparent;
-      color: var($primary);
+      color: $primary;
       cursor: pointer;
       font-size: $fs-lg;
 

@@ -57,7 +57,7 @@
 
 // Circular text badge with a centred star (.circlediv)
 // Position it (absolute, margins, rotation) wherever you include it
-@mixin circle-badge($size: 96px, $star-size: 44px, $text-color: rgba($light, 0.65), $text-size: $fs-base, $spacing: 0.22em) {
+@mixin circle-badge($size: 6rem, $star-size: 2.75rem, $text-color: $light, $text-size: $fs-base, $spacing: 0.22em) {
   position: relative;
   width: $size;
   height: $size;

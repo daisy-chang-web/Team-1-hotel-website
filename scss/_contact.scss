@@ -161,6 +161,11 @@
   font-size: $fs-2xl;
   font-weight: 400;
   text-align: center;
+
+  // remove the browser's dotted underline on <abbr>
+  abbr {
+    text-decoration: none;
+  }
 }
 
 
@@ -192,29 +197,14 @@
   }
 }
 
+// same rotating arrow as the home page facilities accordion
 .contact-faq-icon {
-  display: grid;
-  width: 1.5rem;
-  height: 1.5rem;
-  place-items: center;
-  border-radius: 50%;
-
-  &::before {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    content: "";
-    transform: translateY(-0.1rem) rotate(45deg);
-  }
+  flex-shrink: 0;
+  width: 2rem;
+  transition: transform 0.3s ease;
 
   .contact-faq-item[open] & {
-    background-color: $primary;
-    color: $light;
-
-    &::before {
-      transform: translateY(0.1rem) rotate(225deg);
-    }
+    transform: rotate(90deg);
   }
 }
 
