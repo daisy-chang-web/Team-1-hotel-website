@@ -27,10 +27,11 @@
     justify-self: end;
     max-width: 7rem;
     margin: 0;
-    font-size: 0.625rem;
+    font-size: $fs-md;
     font-weight: 400;
     line-height: 1.2;
-    text-transform: uppercase;
+    font-family: $body-font;
+
   }
 
   .heading {
@@ -38,7 +39,7 @@
     align-self: start;
     margin: 0 $padding;
     font-family: $heading;
-    font-size: 2rem;
+    font-size: $fs-3xl;
     font-weight: 400;
     line-height: 0.95;
     text-transform: uppercase;
@@ -70,7 +71,7 @@
   .food {
     grid-area: food;
     justify-self: center;
-    width: 6.5rem;
+    width: 50%;
     aspect-ratio: 4 / 3;
     margin-top: 0.5rem;
     object-fit: cover;
@@ -91,9 +92,7 @@
   .facilities-copy {
     grid-area: copy;
     justify-self: center;
-    width: 90%;
-    max-width: 25rem;
-    margin: 0 0 1rem;
+    width: 50%;
     font-size: $fs-sm;
     line-height: 1.8;
 
@@ -111,22 +110,24 @@
   @include mq-tab {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-areas:
-      'label label . heading heading heading heading heading barlady barlady barlady barlady'
-      '. .  . heading heading heading heading heading barlady barlady barlady barlady'
-      'food food .  copy copy copy . . . . . .'
+      'label label . . heading heading heading heading barlady barlady barlady barlady'
+      '. .  . . heading heading heading heading barlady barlady barlady barlady'
+      'food food .  . copy copy . . . . . .'
       'list list list list list list list list list list list list';
     gap: 1.5rem 1rem;
     padding: 3rem $padding 0;
 
     .facilityzone h4 {
       justify-self: start;
-      font-size: 0.75rem;
+          text-transform: uppercase;
+          font-family: $heading;
+      
     }
 
     .heading {
       align-self: start;
       margin: 0;
-      font-size: 3.25rem;
+      font-size: 6rem;
     }
 
     .food {
@@ -317,7 +318,7 @@
   overflow: hidden;
   min-height: 45rem;
   padding: 3rem $padding;
-  color: $secondary;
+  color: $light;
   text-shadow: 0 0 8px rgba(0, 0, 0, 1);
 
   &__bg {
@@ -342,7 +343,7 @@
   &__title {
     font-family: $heading;
     font-weight: 400;
-    font-size: $fs-2xl;
+    font-size: $fs-3xl;
     line-height: 1;
     text-transform: uppercase;
     margin: 0 0 1rem;
@@ -490,13 +491,20 @@
       flex-shrink: 0;
       width: 1.75rem;
       aspect-ratio: 1;
-      border-radius: 50%;
+clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
       background-color: $secondary;
+      transform: rotate(20deg);
     }
   }
 
   @include mq-tab {
     padding-top: 6rem;
+
+      &__slogan {
+    &::before {
+      border-radius: 50%;
+    }
+  }
 
     &__label {
       display: block;
@@ -509,7 +517,7 @@
         'couch .      text    .        wash'
         '.     .      kitchen .        wash'
         'bed   .      kitchen .        .   '
-        'bed   slogan slogan  kitchen2 kitchen2';
+        'bed   . slogan  kitchen2 kitchen2';
       gap: 1.5rem;
       align-items: start;
     }
@@ -560,6 +568,7 @@
 }
 
 .marquee {
+  display:none;
   overflow: hidden;
   padding-block: 3rem 1rem;
   font-family: $heading;
@@ -583,3 +592,10 @@
     color: $light;
   }
 }
+
+  @include mq-tab {
+    .marquee {
+      display: block;
+    }
+  }
+
