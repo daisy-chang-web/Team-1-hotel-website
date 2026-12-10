@@ -9,13 +9,6 @@
   gap: $gap;
 }
 
-@mixin grid($columns: 1fr, $rows: 1fr, $gap: 1.5rem) {
-  display: grid;
-  grid-template-columns: $columns;
-  grid-template-columns: $rows;
-  gap: $gap;
-}
-
 @mixin mq-tab {
   @media (min-width: $tablet) {
     @content;
@@ -37,7 +30,7 @@
 
 & img {
     filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
-    width: 50%;
+    width: 45.83%; // same star-to-circle proportion as circle-badge
     position: absolute;
     top: 50%;
     left: 50%;
@@ -57,7 +50,9 @@
 
 // Circular text badge with a centred star (.circlediv)
 // Position it (absolute, margins, rotation) wherever you include it
-@mixin circle-badge($size: 6rem, $star-size: 2.75rem, $text-color: $light, $text-size: $fs-base, $spacing: 0.22em) {
+@mixin circle-badge($size: 6rem, $text-color: $light, $text-size: $fs-base, $spacing: 0.22em) {
+  $star-size: $size * 0.4583; // star is always the same proportion of the circle (2.75rem in a 6rem circle)
+
   position: relative;
   width: $size;
   height: $size;
@@ -88,6 +83,7 @@
     width: $star-size;
     height: $star-size;
     object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg); // tints the star $secondary gold
   }
 }
 

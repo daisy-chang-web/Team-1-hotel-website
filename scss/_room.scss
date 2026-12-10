@@ -74,6 +74,8 @@
 
     @include mq-tab {
       text-wrap: nowrap;
+      max-width: none; // let the shape grow to fit the text so it stays centred
+      padding-inline: 1.75rem;
       border-radius: 0;
       clip-path: polygon(
         50% 0%,
@@ -402,19 +404,22 @@ div.room-design-path span {
   }
 }
 
+// mobile: sits in the flow under the bath photo, so it can't overlap any image
+// tablet+: centred in the gap between the two photo columns, level with the top of the bath photo
 .circlediv.logo-over-text {
-  @include circle-badge(6rem, 2.75rem, $primary);
-  position: absolute;
-  top: 55rem;
-  right: 10rem;
+  @include circle-badge(6rem, $primary);
+  align-self: flex-end;
+  margin-right: 1.5rem; // leaves room for the rotated text so it never pokes off-screen
 
   .circleTextCld {
     transform: rotate(30deg);
   }
 
   @include mq-tab {
-    top: -10%;
-    left: 100%;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 2rem); // (10rem column gap - 6rem circle) / 2
+    margin: 0;
   }
 }
 

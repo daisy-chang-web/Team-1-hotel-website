@@ -81,6 +81,11 @@
   text-transform: uppercase;
 }
 
+// dark glow so the address reads over the wave line (dark versions on home + facilities)
+.get-in-touch:not(.get-in-touch--light, .get-in-touch--contact) .contact-banner-info address {
+  text-shadow: $text-shadow-dark;
+}
+
 .contact-banner-title {
   position: relative;
   @include flex(column, center, flex-start, nowrap, 0);

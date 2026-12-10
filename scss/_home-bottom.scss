@@ -82,14 +82,6 @@
     display: none;
   }
 
-  .flower {
-    position: absolute;
-    top: 5.3rem;
-    left: 2rem;
-    width: 1.125rem;
-    height: auto;
-  }
-
   .facilities-copy {
     grid-area: copy;
     justify-self: center;
@@ -112,7 +104,7 @@
     grid-template-areas:
       'label label . . heading heading heading heading barlady barlady barlady barlady'
       '. .  . . heading heading heading heading barlady barlady barlady barlady'
-      'food food .  . copy copy . . . . . .'
+      'food food . . copy copy copy copy . . . .'
       'list list list list list list list list list list list list';
     gap: 1.5rem 1rem;
     padding: 3rem $padding 0;
@@ -157,15 +149,9 @@
       object-fit: cover;
     }
 
-    .flower {
-      top: 6.4rem;
-      left: 36%;
-      width: 1.5rem;
-    }
-
     .facilities-copy {
       justify-self: start;
-      width: min(100%, 12rem);
+      width: min(100%, 22rem);
       margin: 0;
       font-size: $fs-xs;
     }
@@ -174,15 +160,11 @@
 
 // circle text on the bartender photo (text only, no star)
 .barlady-frame .circlediv {
-  @include circle-badge(7.375rem, 1.875rem, $primary, $fs-base, 0.69em); //nice
+  @include circle-badge(7.375rem, $primary, $fs-base, 0.69em); //nice
   position: absolute;
   top: -3.75rem;
   left: -3.75rem;
   z-index: 2;
-
-  .circleTextCld {
-    transform: none; // ignore the unscoped .circlediv rotation in _facilities.scss
-  }
 
   .circleTextCld textPath {
     font-family: $body-font; // same font as before so the spacing doesn't change
@@ -409,13 +391,19 @@
   }
 
   .circlediv {
-    @include circle-badge(6rem, 2.75rem);
+    @include circle-badge(6rem);
     margin: 0 auto 1.5rem;
-     top: 3rem;
+    top: 3rem;
+    right: 5%;
+
+    @include mq-tab {
+      left: -20%;
+    }
   }
 
+  // centres the text over the top of the circle
   .circlediv .circleTextCld {
-    transform: rotate(-15deg);
+    transform: rotate(-27deg);
   }
 
   &__title {

@@ -456,7 +456,7 @@ overflow-x: clip;
 
     // Styles the circular text + flower burst container
     .circlediv {
-      @include circle-badge(6rem, 2.75rem);
+      @include circle-badge(6rem);
       position: absolute;
       top: 0.25rem;
       right: 0;
@@ -511,12 +511,16 @@ overflow-x: clip;
     }
 
     .circlediv--desktop {
-      @include circle-badge(7.375rem, 1.875rem, $light, $fs-sm, 0.24em);
+      @include circle-badge(7.375rem, $light, $fs-sm, 0.24em);
       position: absolute;
       top: -5rem;
       left: -5rem;
       z-index: 2;
       transform: rotate(-10deg);
+
+      .circleTextCld {
+        transform: rotate(-75deg); // keeps the text clear of the photo
+      }
     }
 
     .about-img-small-wrap {
