@@ -188,66 +188,9 @@
       top: 0;
       right: 0;
       width: min(51.25rem, 60%);
-      min-height: 6rem;
+      max-height: 6rem; //changed to max-height scales more nicely in photo
       background-color: $secondary;
       color: $primary;
-    }
-
-    .booking-field {
-      @include flex(row, space-between, center, nowrap, 0.75rem);
-      position: relative;
-      padding: 1.5rem 1.75rem;
-      border-right: 1px solid rgba($light, 0.28);
-      font-size: $fs-xs;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: $primary;
-      cursor: pointer;
-
-      &::after {
-        content: '';
-        width: 8px;
-        height: 8px;
-        border-right: 1.5px solid $primary;
-        border-bottom: 1.5px solid $primary;
-        transform: rotate(45deg);
-        flex-shrink: 0;
-        pointer-events: none;
-        transition: transform 0.2s ease;
-      }
-
-      &:focus-within::after {
-        transform: rotate(-135deg);
-      }
-
-      input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0; // Hides default yyyy-mm-dd & browser icon
-        cursor: pointer;
-      }
-    }
-
-    .booking-submit {
-      @include flex(row, center, center, nowrap, 0);
-      background-color: $secondary;
-      color: $primary;
-      border: none;
-      padding: 1.5rem 1.75rem;
-      font-family: $body-font;
-      font-size: $fs-xs;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: filter 0.2s ease;
-
-      #{$link-hover-selector} {
-        filter: brightness(1.05);
-      }
     }
   }
 
