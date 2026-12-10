@@ -319,7 +319,7 @@
   min-height: 45rem;
   padding: 3rem $padding;
   color: $light;
-  text-shadow: 0 0 8px rgba(0, 0, 0, 1);
+  text-shadow: $text-shadow-dark;
 
   &__bg {
     position: absolute;

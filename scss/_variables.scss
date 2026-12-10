@@ -11,6 +11,9 @@ $success: #2A5B46;
 $attention: #DC9B39;
 $fadedlight: #FFFCF6;
 
+// Shadows
+$text-shadow-dark: 0 0 8px rgba(0, 0, 0, 1);   // dark glow for text over photos
+
 // Fonts
 @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;500;600;700&family=Roboto:wght@400;700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400&display=swap');
 $body-font: "Roboto Condensed", sans-serif;

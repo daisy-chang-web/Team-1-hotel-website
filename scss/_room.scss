@@ -42,7 +42,7 @@
 
   h1.room-banner-title {
     margin: 0;
-    color: $secondary;
+    color: $light;
     font-family: $heading;
     font-size: $fs-3xl;
     font-weight: normal;
@@ -51,6 +51,7 @@
     text-transform: uppercase;
     position: relative;
     z-index: 1;
+    text-shadow: $text-shadow-dark;
 
     @include mq-tab {
       font-size: clamp(2.5rem, 8.3vw, 5.75rem);
@@ -92,8 +93,8 @@
 
 p.room-banner-description {
   display: none;
-  color: $secondary;
-  font-family: $body-font;
+  color: $light;
+  font-family: $heading;
   font-size: clamp(1.14rem, 1.2vw, 1.25rem);
   width: clamp(10rem, 40vh, 35rem);
   height: auto;
@@ -103,6 +104,7 @@ p.room-banner-description {
   top: clamp(23rem, 45vh, 60rem);
   left: clamp(1.5rem, 4vw, 4rem);
   margin: 0;
+  text-shadow: $text-shadow-dark;
 
   @include mq-tab {
     display: block;
@@ -176,6 +178,7 @@ section.room-about {
   position: relative;
   isolation: isolate;
 
+
   @include mq-tab {
     grid-template-columns: 1.4fr 0.6fr;
     gap: 2rem;
@@ -197,9 +200,10 @@ section.room-about {
     width: 100%;
     height: 100%;
     left: 0;
-    bottom: 38.5rem;
-    background: url("../images/simple-wave.svg") center bottom / 100% auto
-      no-repeat;
+    top: 30%;
+background-image: url("../images/simple-wave.svg");
+background-size: 100% auto;
+background-repeat: no-repeat;
 
     @include mq-tab {
       bottom: 32.5rem;
@@ -425,31 +429,19 @@ div.room-design-path span {
 }
 
 .circlediv.logo-over-text {
+  @include circle-badge(96px, 44px, $primary);
   position: absolute;
-  bottom: -22%;
-  right: 2.5%;
-  width: clamp(90px, 28%, 150px);
-  height: 120px;
-  margin: 0;              
-  z-index: 1;
+  top: 55rem;
+  right: 10rem;
+
+  .circleTextCld {
+    transform: rotate(30deg);
+  }
 
   @include mq-tab {
-    transform: scaleX(-1); 
-    bottom: 0%;
-    height: 110px;
-    top: 2%;
-    left: 90%;
+    top: -10%;
+    left: 100%;
   }
-  
-}
-.circlediv.logo-over-text svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-textPath.room-page-circleText-color{
-    fill: $primary ;   
 }
 
 // get in tech part in room page
