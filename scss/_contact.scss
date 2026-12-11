@@ -1,3 +1,243 @@
-@use 'variables' as *;
-@use 'mixins' as *;
-@use 'placeholders' as *;
+@use "variables" as *;
+@use "mixins" as *;
+@use "placeholders" as *;
+
+
+//get-in-touch
+@include mq-tab {
+  .get-in-touch--contact {
+    padding-top: 0;
+    padding-bottom: 5rem;
+
+    .contact-banner-info {
+      display: none;
+    }
+  }
+  .contact-banner-title{
+    .get-in{
+          margin-top: 0;
+    }
+  }
+}
+
+//contact-message
+.contact-message {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20% 10%;
+  background-color: $primary;
+  color: $light;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: url("../images/golden-spiral.svg") top / cover no-repeat;
+    filter: brightness(0) invert(1);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+}
+
+.contact-message-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.contact-message-title {
+  margin: 0;
+  color: $secondary;
+  font-size: $fs-3xl;
+  font-weight: 400;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.contact-message-form {
+  display: grid;
+  gap: 0.9rem;
+
+  label {
+    @extend %visually-hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 0;
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    background-color: $light;
+    color: $primary;
+    font-size: $fs-base;
+  }
+
+  input,
+  select {
+    min-height: 3rem;
+  }
+
+  textarea {
+    min-height: 7.8rem;
+    resize: vertical;
+  }
+
+  button {
+    display: flex;
+    padding: 1rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.4rem;
+    background-color: $secondary;
+    color: $primary;
+    font-size: $fs-md;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $light;
+      outline-offset: 3px;
+    }
+  }
+}
+
+
+@include mq-tab {
+  .contact-message {
+    padding: $padding-wide;
+    @include section-inline($padding-wide);
+  }
+
+  .contact-message-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7.5rem);
+  }
+  .contact-message-title{
+    text-align: center;
+    font-size: $fs-2xl;
+  }
+}
+
+
+.contact-faq {
+  padding: 0;
+  background-color: $light;
+  color: $primary;
+}
+
+.contact-faq-layout {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.contact-faq-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.contact-faq-content {
+  width: 100%;
+  padding: 0 0 20%;
+  justify-self: center;
+  align-self: center;
+}
+
+.contact-faq-title {
+  margin: 0 0 2rem;
+  color: $primary;
+  font-size: $fs-2xl;
+  font-weight: 400;
+  text-align: center;
+
+  // remove the browser's dotted underline on <abbr>
+  abbr {
+    text-decoration: none;
+  }
+}
+
+
+.contact-faq-item {
+  border-bottom: 1px solid rgba($primary, 0.14);
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0.75rem;
+    font-size: $fs-md;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $secondary;
+      outline-offset: -2px;
+    }
+  }
+
+  &[open] summary {
+    color: $primary;
+  }
+}
+
+// same rotating arrow as the home page facilities accordion
+.contact-faq-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  transition: transform 0.3s ease;
+
+  .contact-faq-item[open] & {
+    transform: rotate(90deg);
+  }
+}
+
+.contact-faq-answer {
+  padding: 0 0.75rem 1rem;
+  font-size: $fs-sm;
+  line-height: 1.55;
+
+  p {
+    max-width: 25rem;
+    margin: 0;
+  }
+}
+
+@include mq-tab {
+  .contact-faq {
+    padding: $padding-wide;
+    @include section-inline($padding-wide);
+  }
+  .contact-faq-image {
+    min-width: 28rem;
+    width: 80%;
+    aspect-ratio: 4 / 5;
+    align-items: center;
+    justify-self: center;
+  }
+  .contact-faq-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7.5rem);
+    margin:0;
+  }
+  .contact-faq-content{
+    padding: 0;
+  }
+}

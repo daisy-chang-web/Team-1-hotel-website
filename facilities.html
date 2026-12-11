@@ -1,44 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Facilities Page</title>
-    <link rel="stylesheet" href="styles/styles.css">
-    <script src="scripts/script.js" defer></script>
-</head>
-<body>
-    <header>
-        <p><a href="#">BankHotel</a></p>
-        <div>
-            <button class="hamburger" id="hamburger">
-                <span class="hamburger-content">
-                    <span class="text">=</span>
-                    <span class="bar"></span>
-                </span>
-            </button>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#0">Home</a></li>
-                <li><a href="#0">About</a></li>
-                <li><a href="#0">Room</a></li>
-                <li><a href="#0">Restaurant</a></li>
-                <li><a href="#0">Conference Hall</a></li>
-                <li><a href="#0">contacts</a></li>
-            </ul>
-        </nav>
-        <p><a href="#">+1 234 567 8910</a></p>
-    </header>
 
-    <main>
-        <section class="hero">
-            <h1>BankHotel</h1>
-        </section>
-    </main>
-    
-    <footer>
-        <p class="copyright">&copy;2026 All rights reserved. BankHotel</p>
-    </footer>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankHotel | Restaurant</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <script src="scripts/script.js" defer></script>
+</head>
+
+<body>
+  <a class="screen-reader-text" href="#main">Skip to content</a>
+  <header id="header" class="theme-dark">
+    <p class="site-logo"><a href="index.html">BankHotel</a></p>
+    <div>
+      <button class="hamburger" id="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false"
+        aria-label="Open navigation">
+        <span class="hamburger-content">
+          <span class="top-line"></span>
+          <span class="bottom-line"></span>
+        </span>
+      </button>
+    </div>
+    <nav id="primary-navigation" aria-label="Primary navigation">
+      <img class="mobile-menu-decoration" src="images/decor-starburst-eight-point.svg" width="36" height="36" alt="" aria-hidden="true" />
+      <ul class="primary-navigation-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="facilities.html">Restaurant</a></li>
+        <li><a href="index.html#conference-hall">Conference Hall</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a class="mobile-phone-number" href="tel:+12345678910">+1 234 567 8910</a>
+        <address>1 Some Street, Vancouver, Canada</address>
+        <ul class="social-links" aria-label="Social media">
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Twitter">Twitter</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="header-phone-number">
+      <a href="tel:+12345678910">+1 234 567 8910</a>
+    </p>
+  </header>
+
+  <main class="facilities" id="main" tabindex="-1">
+    <!-- Dev 5: facilities page ------------------------------->
+    <section class="hero">
+
+      <h1>Ice Restaurant</h1>
+
+      <div class="topleft">
+        <p>One of a Kind</p>
+      </div>
+
+      <div class="topright">
+        <div class="circlediv">
+          <svg class="circleTextCld" viewBox="0 0 200 200" aria-label="Premium rooms. Bank hotel.">
+            <defs>
+              <path id="circlePathCld" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+            </defs>
+            <text>
+              <textPath href="#circlePathCld" startOffset="0%">
+                Premium rooms. Bank hotel.
+              </textPath>
+            </text>
+          </svg>
+
+          <img src="images/decor-flower-burst.svg" alt="" aria-hidden="true">
+
+        </div>
+        <p>Bank Hotel proudly welcomes you to the Ice Restaurant, a place where you will wish you could dine every day.
+          The restaurant offers a unique menu developed by the team of professionals led by chef Mary-Ann Jones, the
+          wine list with more than 250 items, the outstanding service, and the unforgettable atmosphere.</p>
+      </div>
+
+      <img src="images/hotel-restaurant-scenic-windows.webp" class="row3image" alt="Ice Restaurant dining room with tall windows and evening light">
+
+
+      <img src="images/fine-dining-scallop-appetizer.webp" class="secondaryimage" alt="Scallop appetizer served in its shell">
+
+    </section>
+    <section class="content">
+      <div class="contenttopleft">
+
+        <h2>At Your Service</h2>
+        <p>The team of the Ice Restaurant aims to exceed all expectations of our guests. Our chef worked hard to develop
+          a unique menu that features the best meals of the European cuisine that will match the tastes of the most
+          demanding clients. Friendly and attentive waiters will ensure that you will enjoy your time in our restaurant.
+        </p>
+      </div>
+
+      <img class="midpagewave" src="images/simple-wave.svg" alt="" aria-hidden="true" />
+      <div class="righthanddiv"></div>
+
+      <div class="righthanddiv quote">
+        <h2>Once you try our cuisine and service, you shall never want to visit another restaurant.</h2>
+      </div>
+
+      <div class="righthanddiv">
+        <img src="images/restaurant-guest-dining-steak.webp" class="hands" alt="Guest cutting into a plated steak with a glass of white wine">
+        <img src="images/chairdo.webp" class="mobilehands" alt="Restaurant bar with a row of upholstered bar stools">
+      </div>
+
+      <div class="righthanddiv">
+        <h2>Spend Your Time With Us</h2>
+        <p>If you are looking for an exclusive place to have a romantic dinner, organize a business meeting, or spend an
+          enjoyable evening with friends, visit Ice Restaurant in Bank Hotel. With our delicious meals, unique interior
+          design, and atmosphere of comfort and exquisiteness, you shall never want to go to a different restaurant.
+        </p>
+      </div>
+    </section>
+    <!-- get in touch (global) -->
+    <section class="get-in-touch">
+      <div class="contact-banner-info">
+        <a class="phone-number" href="tel:+12345678910"> +1 234 567 8910 </a>
+        <address>
+          <span>1 Some Street</span>
+          <span>Vancouver, Canada</span>
+        </address>
+      </div>
+
+      <h2 class="contact-banner-title">
+        <span class="get-in">
+          <span>Get</span>
+          <span class="in-word">
+            In
+            <img class="contact-banner-decoration" src="images/decor-flower-burst.svg" alt="" aria-hidden="true" />
+          </span>
+          <img class="contact-banner-image" src="images/suite-living-room-leather-armchair.webp"
+            alt="Suite living room with a leather armchair and tall shelving" />
+        </span>
+        <span class="text-touch">Touch</span>
+      </h2>
+
+      <img class="contact-banner-line" src="images/simple-wave.svg" alt="" aria-hidden="true" />
+
+      <p class="find-room-heading">Find a room</p>
+      <form class="room-search" action="#" method="get">
+        <label>
+          <span>Check-in</span>
+          <input type="date" name="check-in" />
+        </label>
+        <label>
+          <span>Check-out</span>
+          <input type="date" name="check-out" />
+        </label>
+        <button class="book-room-btn" type="submit">Book Room</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <section class="footer-about footer-section">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
+        <div class="footer-textbox">
+          <p>
+            The five-star hotel in a beautiful BC city with a modern
+            restaurant, conference hall, and art bar.
+          </p>
+          <p class="copyright-text">
+            &copy; 2026 BankHotel. All rights reserved.
+          </p>
+        </div>
+      </section>
+
+      <section class="footer-news footer-section">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>News</h2>
+        <div class="footer-textbox">
+          <p>
+            Sign up to our newsletter not to miss exclusive offers and
+            information about the upcoming events.
+          </p>
+
+          <form class="newsletter-form" action="#" method="post">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" required />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="footer-social footer-section mobile-disappear">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>Social</h2>
+
+        <nav class="footer-social-list" aria-label="Social media">
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </nav>
+      </section>
+    </div>
+
+    <p class="copyright">&copy; 2026 BankHotel. All rights reserved.</p>
+  </footer>
 </body>
+
 </html>

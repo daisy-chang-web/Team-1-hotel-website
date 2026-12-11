@@ -1,8 +1,587 @@
-@use 'variables' as *;
-footer {
-    text-align: center;
-    font-weight: 500;
-    padding: $padding;
-    background-color: $light;
-    color: $text;
+@use "variables" as *;
+@use "mixins" as *;
+
+// get-in-touch -----------------------------------
+.get-in-touch {
+  --contact-bg: #{$primary};
+  --contact-text: #{$light};
+  --contact-form: #{$secondary};
+  --contact-btn: #{$secondary};
+  --contact-btn-text: #{$primary};
+
+  &--light {
+    --contact-bg: #{$light};
+    --contact-text: #{$primary};
+    --contact-form: #{$light};
+    --contact-btn: #{$primary};
+    --contact-btn-text: #{$light};
+  }
+
+  &--change {
+    --contact-bg: #{$light};
+    --contact-text: #{$primary};
+    --contact-form: #{$light};
+    --contact-btn: #{$primary};
+    --contact-btn-text: #{$light};
+  }
+  @include mq-tab {
+    &--change {
+      --contact-bg: #{$primary};
+      --contact-text: #{$light};
+      --contact-form: #{$secondary};
+      --contact-btn: #{$secondary};
+      --contact-btn-text: #{$primary};
+    }
+  }
+}
+
+.get-in-touch {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 51.625rem;
+  overflow: hidden;
+  padding: 3.25rem $padding 3.75rem;
+  @include section-inline;
+  background-color: var(--contact-bg);
+  color: var(--contact-text);
+}
+
+.contact-banner-info {
+  position: relative;
+  z-index: 4;
+  @include flex(row, center, flex-start, nowrap, 1rem);
+}
+
+.phone-number {
+  width: 50%;
+  color: var(--contact-text);
+  font-family: $heading;
+  font-size: $fs-sm;
+  text-align: right;
+  line-height: 1.2;
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+
+  #{$link-hover-selector} {
+    border-bottom: 0;
+    color: var(--contact-text);
+  }
+}
+
+.contact-banner-info address {
+  @include flex(column, flex-start, flex-start, nowrap, 0);
+  width: 50%;
+  margin-top: 5rem;
+  color: var(--contact-text);
+  font-size: $fs-sm;
+  font-style: normal;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+// dark glow so the address reads over the wave line (dark versions on home + facilities)
+.get-in-touch:not(.get-in-touch--light, .get-in-touch--contact) .contact-banner-info address {
+  text-shadow: $text-shadow-dark;
+}
+
+.contact-banner-title {
+  position: relative;
+  @include flex(column, center, flex-start, nowrap, 0);
+  z-index: 100;
+  width: 100%;
+  margin-top: 5rem;
+  margin-bottom: 0.67em;
+  color: var(--contact-text);
+  font-family: $heading;
+  font-size: $fs-mega;
+  font-weight: 400;
+  line-height: 0.75;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+
+  .get-in {
+    @include flex(column, flex-start, flex-end);
+    width: 100%;
+    padding-right: 50%;
+
+    span {
+      display: block;
+      text-align: right;
+    }
+
+    span:nth-child(2) {
+      margin-top: 1rem;
+      text-align: right;
+    }
+  }
+
+  .text-touch {
+    position: relative;
+    margin-top: 1rem;
+    padding-left: 50%;
+    color: var(--contact-btn);
+    text-align: left;
+    left: clamp(-8rem, -20vw, -5rem);
+  }
+}
+
+.contact-banner-line {
+  display: none;
+}
+
+.contact-banner-decoration {
+  position: absolute;
+  z-index: 3;
+  top: 43%;
+  right: 41%;
+  width: clamp(2.75rem, 13vw, 4.25rem);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%)
+    hue-rotate(358deg);
+}
+
+.contact-banner-image {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 53%;
+  width: 40%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: left;
+}
+
+.find-room-heading {
+  display: none;
+  font-family: $heading;
+}
+
+.room-search {
+  margin-top: clamp(5rem, 23vw, 18rem);
+  width: 6.75rem;
+  height: 6.75rem;
+  background-color: var(--contact-form);
+  border-radius: 50%;
+  @include flex(row, center, center, nowrap, 0);
+
+  label {
+    display: none;
+  }
+
+  input {
+    display: none;
+  }
+
+  button {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: $secondary;
+    border-radius: 50%;
+    color: $primary;
+    font-size: $fs-sm;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: -4px;
+    }
+  }
+}
+
+@include mq-tab {
+  .get-in-touch {
+    min-height: 42rem;
+    padding: 4.5rem $padding 10rem;
+    @include section-inline;
+  }
+
+  .contact-banner-info {
+    top: 4.5rem;
+    left: inline-pad();
+    right: inline-pad();
+    @include flex(row, flex-start, flex-start, nowrap, 0);
+  }
+
+  .phone-number {
+    width: 70%;
+    text-align: left;
+    font-size: $fs-xl;
+    border: 0;
+    text-decoration: none;
+    color: var(--contact-btn);
+  }
+
+  .contact-banner-info address {
+    @include flex(column, flex-end, flex-start, nowrap, 0);
+    width: 30%;
+    margin-top: 5rem;
+    font-size: $fs-md;
+    font-style: normal;
+    text-transform: uppercase;
+    color: var(--contact-btn);
+  }
+
+  .contact-banner-title {
+    padding-left: $padding;
+    width: 100%;
+    margin-bottom: 5rem;
+    font-size: $fs-mega;
+    line-height: 0.82;
+    z-index: 3;
+    gap: 3rem;
+
+    span {
+      display: inline;
+    }
+
+    .get-in {
+      position: relative;
+      margin-top: 5rem;
+      flex-direction: row;
+      gap: 3rem;
+      text-align: right;
+
+      .in-word {
+        position: relative;
+        margin-top: 0;
+      }
+    }
+    .text-touch {
+      margin: 0;
+    }
+  }
+
+  .contact-banner-line {
+    @include wavyline;
+    top: 20%;
+    left: 0%;
+
+  }
+
+  .contact-banner-decoration {
+    position: absolute;
+    top: 50%;
+    right: auto;
+    left: calc(72% + 0.08em);
+    width: clamp(3rem, 7vw, 8rem);
+    transform: translateY(-50%);
+  }
+
+  .contact-banner-image {
+    top: 10%;
+    left: 71.5%;
+    width: 20%;
+    padding-right: $padding;
+    aspect-ratio: 1/1;
+  }
+
+  .find-room-heading {
+    display: block;
+    margin: 0 0 1.5rem;
+    font-size: $fs-md;
+    text-transform: uppercase;
+  }
+
+  .room-search {
+    margin-top: 0;
+    padding-left: $padding;
+    width: 65%;
+    height: 9.5vw;
+    border-radius: 0;
+    border: 1px solid $primary;
+
+    label {
+      position: relative;
+      display: block;
+      flex: 1;
+      height: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 1.25rem;
+        z-index: 3;
+        width: $fs-md;
+        height: $fs-md;
+        background: url("../images/icon-chevron-down.svg") center / contain no-repeat;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      span {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        color: $primary;
+        font-size: $fs-md;
+        text-transform: uppercase;
+        text-align: center;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      &:focus-within {
+        outline: 2px solid $primary;
+        outline-offset: -2px;
+      }
+
+      &.has-date span {
+        opacity: 0;
+      }
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      border: 0;
+      padding: 2.5rem 1.25rem 0rem;
+      background: transparent;
+      color: $primary;
+      font-size: $fs-md;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    input[type="date"] {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      padding: 0 1.25rem;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    label.has-date input[type="date"] {
+      opacity: 1;
+    }
+
+    input[type="date"]::-webkit-datetime-edit {
+      text-align: center;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    button {
+      flex: 1;
+      width: auto;
+      align-self: stretch;
+      height: auto;
+      border-radius: 0;
+      background: var(--contact-btn);
+      color: var(--contact-btn-text);
+      font-size: $fs-md;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  }
+}
+
+// footer------------------------------------------------
+.footer {
+  --footer-bg: #{$primary};
+  --footer-text: #{$light};
+
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+
+  &--light {
+    --footer-bg: #{$light};
+    --footer-text: #{$primary};
+  }
+
+  &--change {
+    --footer-bg: #{$light};
+    --footer-text: #{$primary};
+  }
+  @include mq-tab {
+    &--change {
+      --footer-bg: #{$primary};
+      --footer-text: #{$light};
+    }
+  }
+}
+
+.footer {
+  position: relative;
+  min-height: 15rem;
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding: 6.5rem $padding 2.5rem;
+  @include section-inline;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    right: inline-pad();
+    left: inline-pad();
+    border-top: 1px solid var(--footer-text);
+    content: "";
+  }
+}
+
+.footer-container {
+  display: none;
+  gap: 1rem;
+}
+
+.copyright {
+  margin: 0;
+  font-size: $fs-sm;
+  text-align: center;
+}
+
+@include mq-tab {
+  .footer {
+    @include section-inline;
+    padding-bottom: 4.5rem;
+  }
+
+  .footer-container {
+    display: grid;
+    width: min(100%, 87.5rem);
+    margin: 0;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .footer-section {
+    h2 {
+      margin: 0 0 1.5rem;
+      color: var(--footer-text);
+      font-family: $heading;
+      font-size: $fs-lg;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+   &.footer-news h2{
+font-family: $body-font;
+
+    }
+
+
+
+
+
+    .footer-slash {
+      color: $secondary;
+    }
+
+    p,
+    address {
+      color: var(--footer-text);
+    }
+
+    p {
+      max-width: 20rem;
+      margin: 0;
+    }
+  }
+
+  .footer-textbox {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 11rem;
+  }
+
+  .newsletter-form {
+    position: relative;
+    width: min(100%, 18.5rem);
+    height: 4rem;
+
+    label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    input {
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--footer-text);
+      border-radius: 0;
+      padding: 0 4.25rem 0 1.25rem;
+      background: $light;
+      color: $primary;
+      font-size: $fs-sm;
+      text-transform: uppercase;
+
+      &::placeholder {
+        color: $primary;
+        opacity: 0.75;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $secondary;
+        outline-offset: -3px;
+      }
+    }
+
+    button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4.25rem;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      color: $primary;
+      cursor: pointer;
+      font-size: $fs-lg;
+
+      &:focus-visible {
+        outline: 2px solid $secondary;
+        outline-offset: -3px;
+      }
+    }
+  }
+  
+  .footer-social-list {
+    ul {
+      @include flex(row, flex-start, center, wrap, 1.5rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    a {
+      color: var(--footer-text);
+      font-size: $fs-sm;
+      text-transform: uppercase;
+    }
+  }
+
+  .copyright-text {
+    opacity: 0.9;
+  }
+  .copyright {
+    display: none;
+  }
 }

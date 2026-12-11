@@ -9,27 +9,90 @@
   gap: $gap;
 }
 
-@mixin grid($columns: 1fr, $rows: 1fr, $gap: 1.5rem) {
-  display: grid;
-  grid-template-columns: $columns;
-  grid-template-columns: $rows;
-  gap: $gap;
-}
-
 @mixin mq-tab {
   @media (min-width: $tablet) {
     @content;
   }
 }
 
-@mixin mq-laptop {
-  @media (min-width: $laptop) {
-    @content;
+
+
+@mixin Circletext ($size: 25%){
+  width: $size;
+    font-size: $fs-sm;
+    font-family: $circletext;
+    fill: $light;
+    position: absolute;
+    text-transform: uppercase;
+    letter-spacing:.25rem;
+
+
+
+& img {
+    filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg);
+    width: 45.83%; // same star-to-circle proportion as circle-badge
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+}
+
+@mixin wavyline {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+// Circular text badge with a centred star (.circlediv)
+// Position it (absolute, margins, rotation) wherever you include it
+@mixin circle-badge($size: 6rem, $text-color: $light, $text-size: $fs-base, $spacing: 0.22em) {
+  $star-size: $size * 0.4583; // star is always the same proportion of the circle (2.75rem in a 6rem circle)
+
+  position: relative;
+  width: $size;
+  height: $size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  .circleTextCld {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    textPath {
+      fill: $text-color;
+      font-family: $circletext;
+      font-size: $text-size;
+      letter-spacing: $spacing;
+      text-transform: uppercase;
+    }
+  }
+
+  img.about-star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: $star-size;
+    height: $star-size;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(73%) sepia(63%) saturate(540%) hue-rotate(358deg); // tints the star $secondary gold
   }
 }
 
-@mixin mq-desktop {
-  @media (min-width: $desktop) {
-    @content;
-  }
+// Side padding that also caps content at $max-width and centres it,
+// while the section's background still runs full width (matches %container)
+@function inline-pad($pad: $padding) {
+  @return max(#{$pad}, calc((100% - #{$max-width}) / 2 + #{$pad}));
+}
+
+@mixin section-inline($pad: $padding) {
+  padding-inline: inline-pad($pad);
 }
