@@ -71,6 +71,10 @@ a {
   @extend %visually-hidden;
 }
 
+.text-line {
+  display: block;
+}
+
 // Skip link: hidden until it gets keyboard focus (base hiding styles live in _normalize.scss)
 .screen-reader-text:focus {
   top: $padding;
