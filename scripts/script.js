@@ -162,6 +162,46 @@ dateInputs.forEach((dateInput) => {
     const label = dateInput.closest('label');
 
     if (label) {
+        dateInput.addEventListener('keydown', (event) => {
+            if (
+                event.key === 'Enter' ||
+                event.key === ' ' ||
+                (event.key === 'ArrowDown' && event.altKey)
+            ) {
+                event.preventDefault();
+
+                if (typeof dateInput.showPicker === 'function') {
+                    dateInput.showPicker();
+                } else {
+                    dateInput.click();
+                }
+
+                return;
+            }
+
+            if (event.key !== 'Tab') return;
+
+            const focusableElements = [
+                ...document.querySelectorAll(
+                    'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+                )
+            ].filter((element) =>
+                element.tabIndex >= 0 &&
+                element.getClientRects().length > 0 &&
+                !element.closest('[inert]')
+            );
+
+            const currentIndex = focusableElements.indexOf(dateInput);
+            const nextElement = focusableElements[
+                currentIndex + (event.shiftKey ? -1 : 1)
+            ];
+
+            if (nextElement) {
+                event.preventDefault();
+                nextElement.focus();
+            }
+        });
+
         const updateDateState = () => {
             label.classList.toggle('has-date', Boolean(dateInput.value));
         };
