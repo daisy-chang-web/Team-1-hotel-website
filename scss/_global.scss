@@ -56,16 +56,6 @@ a {
   }
 }
 
-.mobile-disappear {
-  display: none;
-}
-
-@include mq-tab {
-  .mobile-disappear {
-    display: block;
-  }
-}
-
 // Hidden visually but still read by screen readers
 .visually-hidden {
   @extend %visually-hidden;
