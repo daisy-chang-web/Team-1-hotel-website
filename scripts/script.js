@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mainSource = showcase.querySelector('.room-main-col picture source');
     const mainImg = showcase.querySelector('.room-main-img');
     const pagination = showcase.querySelector('.room-pagination');
+    const slideStatus = showcase.querySelector('#room-slide-status');
     const nextButtons = showcase.querySelectorAll('.room-next-btn');
 
     const fadeTargets = [thumbImg, mainImg].filter(Boolean);
@@ -235,6 +236,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update 01 / 04 counter
         if (pagination) {
             pagination.innerHTML = `<strong>${padZero(index + 1)}</strong> / ${padZero(roomSlides.length)}`;
+        }
+
+        if (slideStatus) {
+            slideStatus.textContent =
+                `Slide ${index + 1} of ${roomSlides.length}: ${slide.mainAlt}`;
         }
 
         fadeTargets.forEach((el) => el.classList.remove('is-fading'));
