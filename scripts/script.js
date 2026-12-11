@@ -5,8 +5,13 @@
 const body = document.body;
 const hamburger = document.getElementById('hamburger');
 const closeMenuButton = document.getElementById('close-menu');
+const primaryNavigation = document.getElementById('primary-navigation');
+const mainContent = document.querySelector('main');
+const footer = document.querySelector('footer');
+const skipLink = document.querySelector('.screen-reader-text');
 const anchorLinks = document.querySelectorAll('nav a[href*="#"]');
 const dateInputs = document.querySelectorAll('.room-search input[type="date"]');
+const mobileMenuMedia = window.matchMedia('(max-width: 799px)');
 
 /* ==========================================================================
    Helper Functions
@@ -36,32 +41,68 @@ function toggleMenu() {
         hamburger.setAttribute('aria-expanded', String(isOpen));
         hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     }
+
+    if (isOpen) {
+        openMenu();
+    } else {
+        closeMenu(true);
+    }
 }
 
-function closeMenu() {
+function openMenu() {
+    if (!mobileMenuMedia.matches) return;
+
+    if (primaryNavigation) {
+        primaryNavigation.removeAttribute('aria-hidden');
+    }
+
+    [mainContent, footer, skipLink].forEach((element) => {
+        if (element) element.inert = true;
+    });
+
+    requestAnimationFrame(() => {
+        const firstLink = primaryNavigation?.querySelector('a');
+        if (firstLink) firstLink.focus();
+    });
+}
+
+function closeMenu(restoreFocus = false) {
     body.classList.remove('show');
+
     if (hamburger) {
         hamburger.setAttribute('aria-expanded', 'false');
         hamburger.setAttribute('aria-label', 'Open navigation');
+    }
+
+    [mainContent, footer, skipLink].forEach((element) => {
+        if (element) element.inert = false;
+    });
+
+    if (primaryNavigation) {
+        primaryNavigation.setAttribute(
+            'aria-hidden',
+            mobileMenuMedia.matches ? 'true' : 'false'
+        );
+    }
+
+    if (restoreFocus && hamburger && mobileMenuMedia.matches) {
+        hamburger.focus();
     }
 }
 
 if (hamburger) {
     hamburger.addEventListener('click', toggleMenu);
-    hamburger.addEventListener('mousedown', function(e) {
-        e.preventDefault();
-    });
 }
 
 if (closeMenuButton) {
-    closeMenuButton.addEventListener('click', closeMenu);
+    closeMenuButton.addEventListener('click', () => closeMenu(true));
 }
 
 // Close mobile menu when any link containing a hash (#) is clicked
 anchorLinks.forEach((link) => {
     link.addEventListener('click', () => {
         if (body.classList.contains('show')) {
-            closeMenu();
+            closeMenu(false);
         }
     });
 });
@@ -69,12 +110,49 @@ anchorLinks.forEach((link) => {
 // Escape closes the mobile menu and returns focus to the hamburger
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && body.classList.contains('show')) {
-        closeMenu();
-        if (hamburger) {
-            hamburger.focus();
-        }
+        closeMenu(true);
+        return;
+    }
+
+    if (event.key !== 'Tab' || !body.classList.contains('show')) return;
+
+    const focusableElements = [
+        ...(hamburger ? [hamburger] : []),
+        ...(primaryNavigation
+            ? [...primaryNavigation.querySelectorAll('a[href], button:not([disabled])')]
+                .filter((element) => element.offsetParent !== null)
+            : [])
+    ];
+
+    if (focusableElements.length === 0) return;
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!focusableElements.includes(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastElement : firstElement).focus();
+    } else if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
     }
 });
+
+mobileMenuMedia.addEventListener('change', (event) => {
+    if (!event.matches && body.classList.contains('show')) {
+        closeMenu(false);
+    }
+});
+
+if (primaryNavigation) {
+    primaryNavigation.setAttribute(
+        'aria-hidden',
+        mobileMenuMedia.matches ? 'true' : 'false'
+    );
+}
 
 /* ==========================================================================
    Room Search & Date Inputs
