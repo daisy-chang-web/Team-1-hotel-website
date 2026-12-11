@@ -23,7 +23,7 @@
     display: contents;
   }
 
-  .facilityzone h4 {
+  .facilityzone h3 {
     grid-area: label;
     justify-self: end;
     max-width: 7rem;
@@ -110,7 +110,7 @@
     padding: 3rem $padding 0;
     @include section-inline;
 
-    .facilityzone h4 {
+    .facilityzone h3 {
       justify-self: start;
           text-transform: uppercase;
           font-family: $heading;

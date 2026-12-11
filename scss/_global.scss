@@ -56,19 +56,13 @@ a {
   }
 }
 
-.mobile-disappear {
-  display: none;
-}
-
-@include mq-tab {
-  .mobile-disappear {
-    display: block;
-  }
-}
-
 // Hidden visually but still read by screen readers
 .visually-hidden {
   @extend %visually-hidden;
+}
+
+.text-line {
+  display: block;
 }
 
 // Skip link: hidden until it gets keyboard focus (base hiding styles live in _normalize.scss)
@@ -92,4 +86,15 @@ a {
 // the skip link moves focus to <main>; no outline needed on the whole page area
 main:focus {
   outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
 }

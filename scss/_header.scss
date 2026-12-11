@@ -26,6 +26,11 @@ header {
     display: grid;
     place-items: center;
 
+    &:focus-visible {
+      outline: 2px solid $secondary;
+      outline-offset: 4px;
+    }
+
     .hamburger-content {
       position: relative;
       display: block;
@@ -153,8 +158,12 @@ nav {
     text-align: left;
     text-decoration: none;
     text-transform: uppercase;
-    outline: none;
     padding: 0.5rem;
+
+    &:focus-visible {
+      outline: 2px solid $secondary;
+      outline-offset: 4px;
+    }
   }
 
   .mobile-menu-decoration {
