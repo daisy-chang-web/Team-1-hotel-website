@@ -1,129 +1,115 @@
 <!doctype html>
 <html lang="en">
-    <head>
-         <meta charset="UTF-8" />
-         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>BankHotel | Home</title>
-          <link rel="stylesheet" href="styles/styles.css" />
-         <script src="scripts/script.js" defer></script>
-    </head>
 
-  <body>
-    <a class="screen-reader-text" href="#main">Skip to content</a>
-    <header id="header" class="theme-dark">
-      <p class="site-logo"><a href="index.html">BankHotel</a></p>
-      <div>
-        <button
-          class="hamburger"
-          id="hamburger"
-          type="button"
-          aria-controls="primary-navigation"
-          aria-expanded="false"
-          aria-label="Open navigation"
-        >
-          <span class="hamburger-content">
-            <span class="top-line"></span>
-            <span class="bottom-line"></span>
-          </span>
-        </button>
-      </div>
-      <nav id="primary-navigation" aria-label="Primary navigation">
-        <img
-          class="mobile-menu-decoration"
-          src="images/decor-starburst-eight-point.svg"
-          width="36"
-          height="36"
-          alt="" aria-hidden="true"
-        />
-        <ul class="primary-navigation-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="rooms.html">Rooms</a></li>
-          <li><a href="facilities.html">Restaurant</a></li>
-          <li><a href="index.html#conference-hall">Conference Hall</a></li>
-          <li><a href="contact.html">Contact</a></li>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankHotel | Home</title>
+  <link rel="stylesheet" href="styles/styles.css" />
+  <script src="scripts/script.js" defer></script>
+</head>
+
+<body>
+  <a class="screen-reader-text" href="#main">Skip to content</a>
+  <header id="header" class="theme-dark">
+    <p class="site-logo"><a href="index.html">BankHotel</a></p>
+    <div>
+      <button class="hamburger" id="hamburger" type="button" aria-controls="primary-navigation" aria-expanded="false"
+        aria-label="Open navigation">
+        <span class="hamburger-content">
+          <span class="top-line"></span>
+          <span class="bottom-line"></span>
+        </span>
+      </button>
+    </div>
+    <nav id="primary-navigation" aria-label="Primary navigation">
+      <img class="mobile-menu-decoration" src="images/decor-starburst-eight-point.svg" width="36" height="36" alt=""
+        aria-hidden="true" />
+      <ul class="primary-navigation-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="facilities.html">Restaurant</a></li>
+        <li><a href="index.html#conference-hall">Conference Hall</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a class="mobile-phone-number" href="tel:+12345678910">+1 234 567 8910</a>
+        <address>1 Some Street, Vancouver, Canada</address>
+        <ul class="social-links" aria-label="Social media">
+          <li><a href="#" aria-label="Facebook">Facebook</a></li>
+          <li><a href="#" aria-label="Instagram">Instagram</a></li>
+          <li><a href="#" aria-label="Twitter">Twitter</a></li>
         </ul>
-        <div class="mobile-menu-footer">
-          <a class="mobile-phone-number" href="tel:+12345678910"
-            >+1 234 567 8910</a
-          >
-          <address>1 Some Street, Vancouver, Canada</address>
-          <ul class="social-links" aria-label="Social media">
-            <li><a href="#" aria-label="Facebook">Facebook</a></li>
-            <li><a href="#" aria-label="Instagram">Instagram</a></li>
-            <li><a href="#" aria-label="Twitter">Twitter</a></li>
-          </ul>
+      </div>
+    </nav>
+    <p class="header-phone-number">
+      <a href="tel:+12345678910">+1 234 567 8910</a>
+    </p>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Dev 2 : top of home page  ------------------------------->
+    <!-- ================= HOME SECTION ================= -->
+    <section class="home">
+      <div class="container">
+        <!-- Home Top Header & Meta Row -->
+        <div class="home-top">
+          <!-- Item 1: Brand Title & Subtitle -->
+          <div class="home-brand-col">
+            <h1 class="brand-title">Bank<span>Hotel</span></h1>
+            <p class="home-subtitle">Rooms // Restaurant // Congress Hall // Wine Bar</p>
+          </div>
+
+          <!-- Item 2: Middle Meta Column -->
+          <div class="home-meta-desktop">
+            <div class="since-badge">Since 1973</div>
+            <p class="home-desc">
+              The luxurious hotel in the most beautiful BC city with an exclusive restaurant, conference hall, and art
+              bar.
+            </p>
+          </div>
+
+          <!-- Item 3: Far-Right Scroll Circle -->
+          <a href="#about" class="home-scroll-btn" aria-label="Scroll to About section">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 5L7 10L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
         </div>
-      </nav>
-      <p class="header-phone-number">
-        <a href="tel:+12345678910">+1 234 567 8910</a>
-      </p>
-    </header>
 
-    <main id="main" tabindex="-1">
-      <!-- Dev 2 : top of home page  ------------------------------->
-<!-- ================= HOME SECTION ================= -->
-<section class="home">
-  <div class="container">
-    <!-- Home Top Header & Meta Row -->
-    <div class="home-top">
-      <!-- Item 1: Brand Title & Subtitle -->
-      <div class="home-brand-col">
-        <h1 class="brand-title">Bank<span>Hotel</span></h1>
-        <p class="home-subtitle">Rooms // Restaurant // Congress Hall // Wine Bar</p>
+        <!-- Home Hero Media & Booking Bar Section -->
+        <div class="home-media-wrapper">
+          <img class="home-image" src="images/superior-bedroom-wood-wall.webp" alt="BankHotel luxury bedroom suite" />
+          <a href="#rooms" class="gold-circle-btn">Book Room</a>
+
+          <form class="room-search booking-bar" action="#rooms">
+            <label>
+              <span>Check-in</span>
+              <input type="date" name="check-in" aria-label="Check-in date" />
+            </label>
+            <label>
+              <span>Check-out</span>
+              <input type="date" name="check-out" aria-label="Check-out date" />
+            </label>
+            <button class="book-room-btn" type="submit">Book Room</button>
+          </form>
+
+        </div>
+
+        <!-- Home Footer Contact & Location Row -->
+        <div class="home-footer">
+          <div>
+            <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a>
+            <span class="home-address text-line">1 Some Street, Vancouver, Canada</span>
+          </div>
+          <div>Art &amp; Congress Hall</div>
+        </div>
       </div>
+    </section>
 
-      <!-- Item 2: Middle Meta Column -->
-      <div class="home-meta-desktop">
-        <div class="since-badge">Since 1973</div>
-        <p class="home-desc">
-          The luxurious hotel in the most beautiful BC city with an exclusive restaurant, conference hall, and art bar.
-        </p>
-      </div>
-
-      <!-- Item 3: Far-Right Scroll Circle -->
-      <a href="#about" class="home-scroll-btn" aria-label="Scroll to About section">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M2 5L7 10L12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-
-    <!-- Home Hero Media & Booking Bar Section -->
-    <div class="home-media-wrapper">
-      <img
-        class="home-image"
-        src="images/superior-bedroom-wood-wall.webp"
-        alt="BankHotel luxury bedroom suite"
-      />
-      <a href="#rooms" class="gold-circle-btn">Book Room</a>
-
-      <form class="room-search booking-bar" action="#rooms">
-        <label>
-          <span>Check-in</span>
-          <input type="date" name="check-in" aria-label="Check-in date" />
-        </label>
-        <label>
-          <span>Check-out</span>
-          <input type="date" name="check-out" aria-label="Check-out date" />
-        </label>
-        <button class="book-room-btn" type="submit">Book Room</button>
-      </form>
-
-    </div>
-
-    <!-- Home Footer Contact & Location Row -->
-    <div class="home-footer">
-      <div>
-        <a class="home-phone" href="tel:+12345678910">+1 234 567 8910</a>
-        <span class="home-address text-line">1 Some Street, Vancouver, Canada</span>
-      </div>
-      <div>Art &amp; Congress Hall</div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ABOUT SECTION ================= -->
+    <!-- ================= ABOUT SECTION ================= -->
     <section id="about" class="about">
       <div class="container">
         <p class="about-eyebrow">
@@ -133,85 +119,87 @@
         <div class="about-grid">
           <!-- Column 1: Main Featured Interior Photo -->
           <div class="about-img-main-wrap">
-          <img
-            class="about-img-main"
-            src="images/hotel-lobby-lounge-vertical.webp"
-            alt="BankHotel lounge seating"
-          /></div>
+            <img class="about-img-main" src="images/hotel-lobby-lounge-vertical.webp" alt="BankHotel lounge seating" />
+          </div>
 
- <!-- Column 2: Heading, Circular Stamp & Copy Block -->
+          <!-- Column 2: Heading, Circular Stamp & Copy Block -->
           <div class="about-center-col">
             <h2 class="about-heading">
               <span class="line-1">About</span>
               <span class="line-2">Us</span>
             </h2>
 
-            
-              <div class="about-copy-block">
-                <!-- Mobile Circular Badge & Starburst -->
-                <div class="circlediv">
-          <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <defs>
-              <path id="circlePathCld" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
-            </defs>
-            <text>
-              <textPath class="about-star" href="#circlePathCld" startOffset="0%">
-                Premium rooms. Bank hotel.
-              </textPath>
-            </text>
-          </svg>
 
-          <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true">
+            <div class="about-copy-block">
+              <!-- Mobile Circular Badge & Starburst -->
+              <div class="circlediv">
+                <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="circlePathCld" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+                  </defs>
+                  <text>
+                    <textPath class="about-star" href="#circlePathCld" startOffset="0%">
+                      Premium rooms. Bank hotel.
+                    </textPath>
+                  </text>
+                </svg>
 
-        </div>
+                <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true">
+
+              </div>
               <h3 class="about-subhead">High Quality</h3>
               <p class="about-text">
-                The five-star Bank Hotel was reopened to visitors in 2016. The building was renovated and modernized to meet the expectations of the most demanding guests. We offer luxurious rooms, numerous facilities, and exceptional service.
+                The five-star Bank Hotel was reopened to visitors in 2016. The building was renovated and modernized to
+                meet the expectations of the most demanding guests. We offer luxurious rooms, numerous facilities, and
+                exceptional service.
               </p>
             </div>
           </div>
 
-<!-- Column 3: Desktop Secondary Photo, Stamp & Circular CTA Link -->
-<div class="about-side-desktop">
-  <!-- Desktop circular badge -->  
-   <div class="about-small-media">
-  <div class="circlediv circlediv--desktop">
-    <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-      <defs>
-        <path id="circlePathDesktop" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
-      </defs>
-      <text>
-        <textPath href="#circlePathDesktop" startOffset="0%">
-          Premium rooms. Bank hotel
-        </textPath>
-      </text>
-    </svg>
-    <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true" />
-  </div>
+          <!-- Column 3: Desktop Secondary Photo, Stamp & Circular CTA Link -->
+          <div class="about-side-desktop">
+            <!-- Desktop circular badge -->
+            <div class="about-small-media">
+              <div class="circlediv circlediv--desktop">
+                <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="circlePathDesktop" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+                  </defs>
+                  <text>
+                    <textPath href="#circlePathDesktop" startOffset="0%">
+                      Premium rooms. Bank hotel
+                    </textPath>
+                  </text>
+                </svg>
+                <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true" />
+              </div>
 
-  <div class="about-img-small-wrap">
-    <img class="about-img-small" src="images/hotel-lobby-lounge-vertical.webp" alt="Round wooden side table with a white vase beside a lounge chair" />
-  </div>
-</div>
+              <div class="about-img-small-wrap">
+                <img class="about-img-small" src="images/hotel-lobby-lounge-vertical.webp"
+                  alt="Round wooden side table with a white vase beside a lounge chair" />
+              </div>
+            </div>
 
- <!-- Circular Anchor Link to Rooms -->
-<a href="#rooms" class="about-circle-link">
-  <span class="about-circle-text">
-    <span class="about-circle-highlight">Rooms</span>
-    <span>and</span>
-    <span>apartments</span>
-  </span>
-  <svg class="about-circle-arrow" width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://w3.org" aria-hidden="true">
-    <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-</a>
+            <!-- Circular Anchor Link to Rooms -->
+            <a href="#rooms" class="about-circle-link">
+              <span class="about-circle-text">
+                <span class="about-circle-highlight">Rooms</span>
+                <span>and</span>
+                <span>apartments</span>
+              </span>
+              <svg class="about-circle-arrow" width="18" height="10" viewBox="0 0 18 10" fill="none"
+                xmlns="http://w3.org" aria-hidden="true">
+                <path d="M1 1L9 9L17 1" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
 
           </div>
         </div>
       </div>
     </section>
 
-<!-- ================= ROOMS SECTION ================= -->
+    <!-- ================= ROOMS SECTION ================= -->
     <section id="rooms" class="rooms">
       <div class="container">
         <!-- Mobile Top Room Counter -->
@@ -232,291 +220,292 @@
             All room decoration was made with ecologically certified and safe materials.
           </p>
         </div>
-<!-- Rooms 3-Column Showcase -->
+        <!-- Rooms 3-Column Showcase -->
         <div class="room-showcase" role="region" aria-label="Room photo showcase">
           <p id="room-slide-status" class="visually-hidden" aria-live="polite" aria-atomic="true">
             Slide 1 of 4: Superior Twin suite interior
           </p>
           <!-- Column 1 (Desktop): Secondary Preview Thumbnail & Next Arrow -->
-  <div class="room-thumb-desktop">
-    <img src="images/apartment-kitchen-dining-vase.webp" alt="Room interior detail">
-    <button class="room-next-btn room-next-btn--desktop" type="button" aria-label="Show next room photo">
-      <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
-    </button>
-  </div>
-<!-- Column 3 (Desktop) / First (Mobile): Main Room Photo & Gold CTA -->
-  <div class="room-main-col">
-    <picture>
-      <source media="(min-width: 50em)" srcset="images/superior-bedroom-wood-wall.webp">
-      <img src="images/superior-bedroom-wood-wall.webp" alt="Superior Twin suite interior" class="room-main-img">
-    </picture>
-    <a href="rooms.html" class="gold-circle-btn">Book Room</a>
-  </div>
+          <div class="room-thumb-desktop">
+            <img src="images/apartment-kitchen-dining-vase.webp" alt="Room interior detail">
+            <button class="room-next-btn room-next-btn--desktop" type="button" aria-label="Show next room photo">
+              <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
+            </button>
+          </div>
+          <!-- Column 3 (Desktop) / First (Mobile): Main Room Photo & Gold CTA -->
+          <div class="room-main-col">
+            <picture>
+              <source media="(min-width: 50em)" srcset="images/superior-bedroom-wood-wall.webp">
+              <img src="images/superior-bedroom-wood-wall.webp" alt="Superior Twin suite interior"
+                class="room-main-img">
+            </picture>
+            <a href="rooms.html" class="gold-circle-btn">Book Room</a>
+          </div>
 
-  <!-- Column 2 (Desktop): Heritage Badge, Room Description & Pagination -->
-  <div class="room-details-mobile">
-    <div class="since-badge-desktop">Since 1973</div>
+          <!-- Column 2 (Desktop): Heritage Badge, Room Description & Pagination -->
+          <div class="room-details-mobile">
+            <div class="since-badge-desktop">Since 1973</div>
 
-    <div class="room-copy-group">
-      <h3 class="room-name">Superior Twin</h3>
-      <div class="room-bottom-split">
-        <button class="room-next-btn" type="button" aria-label="Show next room photo">
-          <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
-        </button>
-        <p class="room-desc">
-          The Superior Twin is perfect for those who plan to stay long. The spacious and bright room is equipped with deluxe Italian furniture and has a beautiful view to the historical part of the city. Stylish interior design and comfortable beds will make your stay cozy and pleasant.
-        </p>
-      </div>
-    </div>
-<!-- Room Counter Pagination -->
-    <div class="room-pagination"><strong>01</strong> / 04</div>
-  </div>
-</div>
+            <div class="room-copy-group">
+              <h3 class="room-name">Superior Twin</h3>
+              <div class="room-bottom-split">
+                <button class="room-next-btn" type="button" aria-label="Show next room photo">
+                  <img src="images/icon-arrow-right.svg" alt="" aria-hidden="true" class="room-next-icon">
+                </button>
+                <p class="room-desc">
+                  The Superior Twin is perfect for those who plan to stay long. The spacious and bright room is equipped
+                  with deluxe Italian furniture and has a beautiful view to the historical part of the city. Stylish
+                  interior design and comfortable beds will make your stay cozy and pleasant.
+                </p>
+              </div>
+            </div>
+            <!-- Room Counter Pagination -->
+            <div class="room-pagination"><strong>01</strong> / 04</div>
+          </div>
+        </div>
 
     </section>
-      <!-- Dev 2 : end of home page  ------------------------------->
+    <!-- Dev 2 : end of home page  ------------------------------->
 
-      <!-- Facilities -->
-      <section class="our-facilities">
-        <div class="facilityzone">
-          <h3>
-            <span class="text-line">Art &amp; Congress</span>
-            <span class="text-line">Hall</span>
-          </h3>
-          <img class="food" src="images/chef-plating-japanese-appetizers.webp" alt="Chef plating appetizers">
-        </div>
-
-        <div class="facilities-heading">
-          <h2 class="heading">
-            <span class="visually-hidden">Our Facilities</span>
-            <span class="heading-visual" aria-hidden="true">
-              <span>Our</span>
-              <span>Faci</span>
-              <span class="offset">lities</span>
-            </span>
-          </h2>
-          <div class="barlady-frame">
-            <div class="circlediv">
-              <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                <defs>
-                  <path id="circlePathFacilities" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
-                </defs>
-                <text>
-                  <textPath class="about-star" href="#circlePathFacilities" startOffset="0%">
-                    Premium rooms. Bank hotel.
-                  </textPath>
-                </text>
-              </svg>
-            </div>
-            <img class="barlady" src="images/wine-bar-bartender-shaking-cocktail.webp" alt="Bartender preparing a cocktail">
-          </div>
-        </div>
-
-        <div class="facilities-copy">
-          <p>
-            Bank Hotel offers you a wide range of additional services and facilities. Visit our restaurant to try exclusive meals, book a conference hall to organize a business meeting, or relax in the art bar.
-          </p>
-        </div>
-
-        <div class="facility-list">
-          <details class="facility" open>
-            <summary class="facility__summary">
-              <img class="facility__img" src="images/hotel-restaurant-scenic-windows.webp" alt="Hotel restaurant with tall windows">
-              <span class="facility__num">01</span>
-              <h3 class="facility__title">Ice Restaurant</h3>
-              <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
-            </summary>
-            <p class="facility__desc">
-              The hotel's exclusive infrastructure is complemented by the unique atmosphere of the Ice Restaurant. A signature menu, an extensive wine list, and live music set the perfect mood.
-            </p>
-          </details>
-
-          <details class="facility" id="conference-hall">
-            <summary class="facility__summary">
-              <img class="facility__img" src="images/hotel-conference-meeting-hall.webp" alt="Conference hall with a long meeting table">
-              <span class="facility__num">02</span>
-              <h3 class="facility__title">Conference Hall</h3>
-              <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
-            </summary>
-            <p class="facility__desc">
-              The Conference Hall is perfect for hosting business meetings and events.
-            </p>
-          </details>
-
-          <details class="facility">
-            <summary class="facility__summary">
-              <img class="facility__img" src="images/signature-cocktails-dark-bar.webp" alt="Three signature cocktails on a dark bar">
-              <span class="facility__num">03</span>
-              <h3 class="facility__title">Wine Bar "Reserve"</h3>
-              <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
-            </summary>
-            <p class="facility__desc">
-              The Wine Bar "Reserve" offers a selection of premium wines and spirits in a sophisticated setting.
-            </p>
-          </details>
-        </div>
-      </section>
-
-      <section class="apartments">
-        <img class="apartments__bg" src="images/poojan-thanekar-XWRW66qiRp8-unsplash.webp" alt="" aria-hidden="true">
-        <img class="apartments__wave" src="images/simple-wave.svg" alt="" aria-hidden="true">
-        <h2 class="apartments__title">
-          <span class="text-line">Best</span>
-          <span class="text-line">Apartments</span>
-        </h2>
-        <p class="apartments__text">All room decoration was made with ecologically certified and safe materials.</p>
-      </section>
-
-      <section class="gallery">
-        <div class="gallery__intro">
-          <p class="gallery__label">
-            <span class="text-line">Art &amp; Congress</span>
-            <span class="text-line">Hall</span>
-          </p>
-          <div class="gallery__badge" aria-hidden="true">
-           <div class="circlediv">
-          <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <defs>
-              <path id="circlePathGallery" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
-            </defs>
-            <text>
-              <textPath class="about-star" href="#circlePathGallery" startOffset="0%">
-                Premium rooms. Bank hotel.
-              </textPath>
-            </text>
-          </svg>
-
-          <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true">
-          </div>
-
-    
-
-        </div>
-          <h2 class="gallery__title">Our Gallery</h2>
-        </div>
-
-        <div class="gallery__grid">
-          <p class="gallery__text">Explore our spacious rooms with the gorgeous view to the historical part of the city. Each room has an exclusive interior design decorated with modern art pieces that will make your stay unforgettable.</p>
-
-          <img class="gallery__img gallery__img--couch" src="images/poojan-thanekar-XWRW66qiRp8-unsplash.webp" alt="Living room with a curved sofa">
-          <img class="gallery__img gallery__img--wash" src="images/luxury-suite-marble-bathroom-tub.webp" alt="Bathroom with a freestanding tub, patterned tile floor and slippers on a bath mat">
-          <img class="gallery__img gallery__img--kitchen" src="images/luxury-suite-modern-kitchen.webp" alt="Modern suite kitchen with a stone island">
-          <img class="gallery__img gallery__img--bed" src="images/superior-bedroom-wood-wall.webp" alt="Bedroom with a wooden feature wall">
-          <img class="gallery__img gallery__img--kitchen2" src="images/apartment-kitchen-dining-vase.webp" alt="Kitchen and dining area">
-
-          <p class="gallery__slogan">It is our pleasure to meet your most unrealistic expectations.</p>
-        </div>
-
-        <div class="marquee" aria-hidden="true">
-          <p class="marquee__line" aria-hidden="true">Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel</p>
-          <p class="marquee__line" aria-hidden="true">Bank hotel <span class="marquee__highlight">Bank_hotel&copy;</span> Bank hotel Bank hotel Bank hotel</p>
-          <p class="marquee__line" aria-hidden="true">Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel</p>
-        </div>
-      </section>
-      <!-- get in touch (global) -->
-      <section class="get-in-touch get-in-touch--change">
-        <div class="contact-banner-info">
-          <a class="phone-number" href="tel:+12345678910"> +1 234 567 8910 </a>
-          <address>
-            <span>1 Some Street</span>
-            <span>Vancouver, Canada</span>
-          </address>
-        </div>
-
-        <h2 class="contact-banner-title">
-          <span class="get-in">
-            <span>Get</span>
-            <span class="in-word">
-              In
-              <img
-                class="contact-banner-decoration"
-                src="images/decor-flower-burst.svg"
-                alt=""
-                aria-hidden="true"
-              />
-            </span>
-            <img
-              class="contact-banner-image"
-              src="images/suite-living-room-leather-armchair.webp"
-              alt="Suite living room with a leather armchair and tall shelving"
-            />
-          </span>
-          <span class="text-touch">Touch</span>
-        </h2>
-
-        <img
-          class="contact-banner-line"
-          src="images/simple-wave.svg"
-          alt=""
-          aria-hidden="true"
-        />
-
-        <p class="find-room-heading">Find a room</p>
-        <form class="room-search" action="#" method="get">
-          <label>
-            <span>Check-in</span>
-            <input type="date" name="check-in" />
-          </label>
-          <label>
-            <span>Check-out</span>
-            <input type="date" name="check-out" />
-          </label>
-          <button class="book-room-btn" type="submit">Book Room</button>
-        </form>
-      </section>
-    </main>
-
-    <footer class="footer footer--change">
-      <div class="footer-container">
-        <section class="footer-about footer-section">
-          <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
-          <div class="footer-textbox">
-            <p>
-              The five-star hotel in a beautiful BC city with a modern
-              restaurant, conference hall, and art bar.
-            </p>
-            <p class="copyright-text">
-              &copy; 2026 BankHotel. All rights reserved.
-            </p>
-          </div>
-        </section>
-
-        <section class="footer-news footer-section">
-          <h2><span class="footer-slash" aria-hidden="true">/</span>News</h2>
-          <div class="footer-textbox">
-            <p>
-              Sign up to our newsletter not to miss exclusive offers and
-              information about the upcoming events.
-            </p>
-
-            <form class="newsletter-form" action="#" method="post">
-              <label for="email">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Email"
-                required
-              />
-              <button type="submit" aria-label="Subscribe">→</button>
-            </form>
-          </div>
-        </section>
-
-        <section class="footer-social footer-section">
-          <h2><span class="footer-slash" aria-hidden="true">/</span>Social</h2>
-
-          <nav class="footer-social-list" aria-label="Social media">
-            <ul>
-              <li><a href="#">Facebook</a></li>
-              <li><a href="#">Instagram</a></li>
-              <li><a href="#">Twitter</a></li>
-            </ul>
-          </nav>
-        </section>
+    <!-- Facilities -->
+    <section class="our-facilities">
+      <div class="facilityzone">
+        <h3>
+          <span class="text-line">Art &amp; Congress</span>
+          <span class="text-line">Hall</span>
+        </h3>
+        <img class="food" src="images/chef-plating-japanese-appetizers.webp" alt="Chef plating appetizers">
       </div>
 
-      <p class="copyright">&copy; 2026 BankHotel. All rights reserved.</p>
-    </footer>
-  </body>
+      <div class="facilities-heading">
+        <h2 class="heading">
+          <span class="visually-hidden">Our Facilities</span>
+          <span class="heading-visual" aria-hidden="true">
+            <span>Our</span>
+            <span>Faci</span>
+            <span class="offset">lities</span>
+          </span>
+        </h2>
+        <div class="barlady-frame">
+          <div class="circlediv">
+            <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="circlePathFacilities" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+              </defs>
+              <text>
+                <textPath class="about-star" href="#circlePathFacilities" startOffset="0%">
+                  Premium rooms. Bank hotel.
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <img class="barlady" src="images/wine-bar-bartender-shaking-cocktail.webp"
+            alt="Bartender preparing a cocktail">
+        </div>
+      </div>
+
+      <div class="facilities-copy">
+        <p>
+          Bank Hotel offers you a wide range of additional services and facilities. Visit our restaurant to try
+          exclusive meals, book a conference hall to organize a business meeting, or relax in the art bar.
+        </p>
+      </div>
+
+      <div class="facility-list">
+        <details class="facility" open>
+          <summary class="facility__summary">
+            <img class="facility__img" src="images/hotel-restaurant-scenic-windows.webp"
+              alt="Hotel restaurant with tall windows">
+            <span class="facility__num">01</span>
+            <h3 class="facility__title">Ice Restaurant</h3>
+            <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
+          </summary>
+          <p class="facility__desc">
+            The hotel's exclusive infrastructure is complemented by the unique atmosphere of the Ice Restaurant. A
+            signature menu, an extensive wine list, and live music set the perfect mood.
+          </p>
+        </details>
+
+        <details class="facility" id="conference-hall">
+          <summary class="facility__summary">
+            <img class="facility__img" src="images/hotel-conference-meeting-hall.webp"
+              alt="Conference hall with a long meeting table">
+            <span class="facility__num">02</span>
+            <h3 class="facility__title">Conference Hall</h3>
+            <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
+          </summary>
+          <p class="facility__desc">
+            The Conference Hall is perfect for hosting business meetings and events.
+          </p>
+        </details>
+
+        <details class="facility">
+          <summary class="facility__summary">
+            <img class="facility__img" src="images/signature-cocktails-dark-bar.webp"
+              alt="Three signature cocktails on a dark bar">
+            <span class="facility__num">03</span>
+            <h3 class="facility__title">Wine Bar "Reserve"</h3>
+            <img class="facility__arrow" src="images/icon-arrow-right.svg" alt="" aria-hidden="true">
+          </summary>
+          <p class="facility__desc">
+            The Wine Bar "Reserve" offers a selection of premium wines and spirits in a sophisticated setting.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="apartments">
+      <img class="apartments__bg" src="images/poojan-thanekar-XWRW66qiRp8-unsplash.webp" alt="" aria-hidden="true">
+      <img class="apartments__wave" src="images/simple-wave.svg" alt="" aria-hidden="true">
+      <h2 class="apartments__title">
+        <span class="text-line">Best</span>
+        <span class="text-line">Apartments</span>
+      </h2>
+      <p class="apartments__text">All room decoration was made with ecologically certified and safe materials.</p>
+    </section>
+
+    <section class="gallery">
+      <div class="gallery__intro">
+        <p class="gallery__label">
+          <span class="text-line">Art &amp; Congress</span>
+          <span class="text-line">Hall</span>
+        </p>
+        <div class="gallery__badge" aria-hidden="true">
+          <div class="circlediv">
+            <svg class="circleTextCld" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="circlePathGallery" d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" />
+              </defs>
+              <text>
+                <textPath class="about-star" href="#circlePathGallery" startOffset="0%">
+                  Premium rooms. Bank hotel.
+                </textPath>
+              </text>
+            </svg>
+
+            <img class="about-star" src="images/decor-flower-burst.svg" alt="" aria-hidden="true">
+          </div>
+
+
+
+        </div>
+        <h2 class="gallery__title">Our Gallery</h2>
+      </div>
+
+      <div class="gallery__grid">
+        <p class="gallery__text">Explore our spacious rooms with the gorgeous view to the historical part of the city.
+          Each room has an exclusive interior design decorated with modern art pieces that will make your stay
+          unforgettable.</p>
+
+        <img class="gallery__img gallery__img--couch" src="images/poojan-thanekar-XWRW66qiRp8-unsplash.webp"
+          alt="Living room with a curved sofa">
+        <img class="gallery__img gallery__img--wash" src="images/luxury-suite-marble-bathroom-tub.webp"
+          alt="Bathroom with a freestanding tub, patterned tile floor and slippers on a bath mat">
+        <img class="gallery__img gallery__img--kitchen" src="images/luxury-suite-modern-kitchen.webp"
+          alt="Modern suite kitchen with a stone island">
+        <img class="gallery__img gallery__img--bed" src="images/superior-bedroom-wood-wall.webp"
+          alt="Bedroom with a wooden feature wall">
+        <img class="gallery__img gallery__img--kitchen2" src="images/apartment-kitchen-dining-vase.webp"
+          alt="Kitchen and dining area">
+
+        <p class="gallery__slogan">It is our pleasure to meet your most unrealistic expectations.</p>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <p class="marquee__line" aria-hidden="true">Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel
+        </p>
+        <p class="marquee__line" aria-hidden="true">Bank hotel <span class="marquee__highlight">Bank_hotel&copy;</span>
+          Bank hotel Bank hotel Bank hotel</p>
+        <p class="marquee__line" aria-hidden="true">Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel Bank hotel
+        </p>
+      </div>
+    </section>
+    <!-- get in touch (global) -->
+    <section class="get-in-touch get-in-touch--change">
+      <div class="contact-banner-info">
+        <a class="phone-number" href="tel:+12345678910"> +1 234 567 8910 </a>
+        <address>
+          <span>1 Some Street</span>
+          <span>Vancouver, Canada</span>
+        </address>
+      </div>
+
+      <h2 class="contact-banner-title">
+        <span class="get-in">
+          <span>Get</span>
+          <span class="in-word">
+            In
+            <img class="contact-banner-decoration" src="images/decor-flower-burst.svg" alt="" aria-hidden="true" />
+          </span>
+          <img class="contact-banner-image" src="images/suite-living-room-leather-armchair.webp"
+            alt="Suite living room with a leather armchair and tall shelving" />
+        </span>
+        <span class="text-touch">Touch</span>
+      </h2>
+
+      <img class="contact-banner-line" src="images/simple-wave.svg" alt="" aria-hidden="true" />
+
+      <p class="find-room-heading">Find a room</p>
+      <form class="room-search" action="#" method="get">
+        <label>
+          <span>Check-in</span>
+          <input type="date" name="check-in" />
+        </label>
+        <label>
+          <span>Check-out</span>
+          <input type="date" name="check-out" />
+        </label>
+        <button class="book-room-btn" type="submit">Book Room</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer footer--change">
+    <div class="footer-container">
+      <section class="footer-about footer-section">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>About us</h2>
+        <div class="footer-textbox">
+          <p>
+            The five-star hotel in a beautiful BC city with a modern
+            restaurant, conference hall, and art bar.
+          </p>
+          <p class="copyright-text">
+            &copy; 2026 BankHotel. All rights reserved.
+          </p>
+        </div>
+      </section>
+
+      <section class="footer-news footer-section">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>News</h2>
+        <div class="footer-textbox">
+          <p>
+            Sign up to our newsletter not to miss exclusive offers and
+            information about the upcoming events.
+          </p>
+
+          <form class="newsletter-form" action="#" method="post">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Email" required />
+            <button type="submit" aria-label="Subscribe">→</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="footer-social footer-section">
+        <h2><span class="footer-slash" aria-hidden="true">/</span>Social</h2>
+
+        <nav class="footer-social-list" aria-label="Social media">
+          <ul>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Twitter</a></li>
+          </ul>
+        </nav>
+      </section>
+    </div>
+
+    <p class="copyright">&copy; 2026 BankHotel. All rights reserved.</p>
+  </footer>
+</body>
+
 </html>
