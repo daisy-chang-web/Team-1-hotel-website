@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             mainDesktop: "images/superior-bedroom-wood-wall.webp",
             mainMobile: "images/superior-bedroom-wood-wall.webp",
-            mainAlt: "Dining area and decorative vase detail",
+            mainAlt: "Bedroom with a wooden feature wall, bed, and lounge chair",
             thumb: "images/apartment-kitchen-dining-vase.webp",
             thumbAlt: "Dining area and decorative vase detail"
         },
@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             mainDesktop: "images/luxury-suite-modern-kitchen.webp",
             mainMobile: "images/apartment-kitchen-dining-glass-door.webp",
-            mainAlt: "Superior Twin bedroom kitchen",
+            mainAlt: "Suite kitchen and dining area",
             thumb: "images/superior-bedroom-wood-wall.webp",
             thumbAlt: "Superior Twin bedroom"
         }
